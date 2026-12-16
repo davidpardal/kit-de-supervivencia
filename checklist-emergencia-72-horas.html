@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checklist de emergencia 72 horas para casa | Kit de 72h</title>
-<meta name="description" content="Checklist gratuita e imprimible para preparar tu hogar ante una emergencia de 72 horas: agua, comida, salud, luz, comunicación y plan familiar.">
+<title>Kit de emergencia de 72 horas en PDF | Lista imprimible</title>
+<meta name="description" content="Descarga la ficha de emergencia de 72 horas para la nevera. Una página en PDF con agua por persona, lista de básicos y plan familiar. Gratis y sin registro.">
 <link rel="canonical" href="https://kitde72h.eu/checklist-emergencia-72-horas.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Kit de 72h">
-<meta property="og:title" content="Checklist gratuita de emergencia 72 horas">
-<meta property="og:description" content="Una lista práctica para revisar lo que ya tienes y lo que necesita tu hogar. Imprímela y adáptala a tu familia.">
+<meta property="og:title" content="Kit de 72 horas · Ficha gratuita para la nevera">
+<meta property="og:description" content="Descarga la ficha de emergencia de 72 horas para la nevera. Una página en PDF con agua por persona, lista de básicos y plan familiar. Gratis y sin registro.">
 <meta property="og:url" content="https://kitde72h.eu/checklist-emergencia-72-horas.html">
-<meta property="og:image" content="https://kitde72h.eu/og.jpg">
+<meta property="og:image" content="https://kitde72h.eu/media/ficha-72h.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Checklist gratuita de emergencia 72 horas">
-<meta name="twitter:description" content="Lista práctica e imprimible para preparar tu hogar y tu familia.">
-<meta name="twitter:image" content="https://kitde72h.eu/og.jpg">
+<meta name="twitter:title" content="Kit de 72 horas · Ficha gratuita para la nevera">
+<meta name="twitter:description" content="Descarga la ficha de emergencia de 72 horas para la nevera. Una página en PDF con agua por persona, lista de básicos y plan familiar. Gratis y sin registro.">
+<meta name="twitter:image" content="https://kitde72h.eu/media/ficha-72h.jpg">
 <meta name="theme-color" content="#e8590c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/consent.js" defer></script>
@@ -35,12 +35,64 @@ section{margin:22px 0}.section-title{font:700 23px Archivo;margin:0 0 12px}.grou
 footer{border-top:1px solid var(--line);padding:22px 0;margin-top:30px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.items{grid-template-columns:1fr}.hero{padding-top:30px}header .wrap{align-items:flex-start;padding-top:12px;padding-bottom:12px}}
 @media print{body{background:#fff;color:#000;font-size:11pt}.wrap{max-width:none;padding:0}.no-print,header,footer,.toolbar{display:none!important}.hero{padding:0 0 10px}.hero h1{font-size:25pt}.lead{font-size:11pt}.notice{background:#fff;border:1px solid #999;color:#000}.group{break-inside:avoid;border:1px solid #aaa;padding:10px;margin:8px 0}.group h3{font-size:14pt}.items{gap:6px 14px}.item{font-size:10pt}.item input{appearance:none;border:1px solid #333;width:13px;height:13px}.hint{font-size:9pt}a{color:#000;text-decoration:none}}
+
+#ficha{scroll-margin-top:14px;background:#1a302c;color:#fff;padding:22px;border-radius:16px;margin-top:8px}
+#ficha h2{margin:0;font:700 24px/1.2 Archivo,system-ui,sans-serif}
+#ficha p{font-size:15px;margin:9px 0 16px}
+#ficha .btn{display:inline-block;background:#fff;color:#192f2b;text-decoration:none;line-height:1.55;border:1px solid #fff;font-family:inherit}
+#ficha button.btn{background:transparent;color:#fff}
+#ficha .actions{display:flex;flex-wrap:wrap;gap:10px}
+#ficha .actions [hidden]{display:none}
+#ficha #message{margin:0;overflow-wrap:anywhere}
+#ficha #message:not(:empty){margin-top:12px}
+#ficha input{max-width:100%;width:100%;padding:10px}
 </style>
 </head>
 <body>
 <header class="no-print"><div class="wrap"><a class="logo" href="/">Kit de <b>72h</b></a><nav aria-label="Navegación"><a href="/">Calculadora</a><a href="/planificador-familiar.html">Plan familiar</a><a href="/guias-premium.html">Biblioteca premium</a></nav></div></header>
 <main class="wrap">
 <div class="hero"><span class="eyebrow">Recurso gratuito · Imprimible</span><h1>Checklist para preparar tu hogar durante 72 horas</h1><p class="lead">Una lista sencilla para comprobar qué tienes, qué falta y qué debes adaptar a las personas que viven en casa. Marca las casillas en pantalla o imprime la hoja para revisarla en familia.</p></div>
+<section id="ficha" class="no-print" aria-labelledby="fridge-title">
+<h2 id="fridge-title">Ficha para la nevera · 1 página A4</h2>
+<p>Descarga gratis la tabla de agua para 1 a 5 personas, ocho comprobaciones y un espacio para apuntar contactos y el punto de encuentro. Sin registro. Rellena la copia en papel y comparte solo la plantilla en blanco.</p>
+<div class="actions">
+<a href="/ficha-72h.pdf" class="btn" download data-analytics-event="fridge_pdf_download">Descargar ficha en PDF</a>
+<button class="btn" id="share" type="button" hidden data-analytics-event="fridge_share_open">Compartir ficha</button>
+<button class="btn" id="copy" type="button" hidden data-analytics-event="fridge_link_copy">Copiar enlace</button>
+</div>
+<p role="status" id="message"></p>
+<input hidden id="manual" readonly aria-label="Enlace a la ficha en blanco">
+</section>
+<script>
+(() => {
+  const share = document.getElementById("share");
+  const copy = document.getElementById("copy");
+  const message = document.getElementById("message");
+  const manual = document.getElementById("manual");
+  const url = "https://kitde72h.eu/checklist-emergencia-72-horas.html?utm_source=lector&utm_medium=share&utm_campaign=nevera#ficha";
+  copy.hidden = false;
+  share.hidden = typeof navigator.share !== "function";
+  function fallback(){
+    message.textContent = "Copia este enlace para compartir la plantilla en blanco.";
+    manual.value = url;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+  }
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      manual.hidden = true;
+      message.textContent = "Enlace copiado. Solo se comparte la plantilla en blanco.";
+    } catch { fallback(); }
+  };
+  share.onclick = async () => {
+    try {
+      await navigator.share({title:"Ficha de emergencia de 72 horas",text:"Una hoja para la nevera con la reserva de agua y el plan familiar.",url});
+    } catch (e) { if (e.name !== "AbortError") fallback(); }
+  };
+})();
+</script>
 <div class="toolbar no-print"><button class="btn" type="button" data-analytics-event="checklist_print" onclick="window.print()">Imprimir o guardar como PDF</button><button class="btn alt" type="button" onclick="document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false)">Desmarcar todo</button></div>
 <div class="notice"><strong>Importante:</strong> esta lista es un punto de partida, no una garantía de seguridad ni una instrucción para evacuar o permanecer en casa. Ajusta cantidades y artículos a tu hogar, riesgos locales y necesidades específicas. En una emergencia, sigue las instrucciones de las autoridades y llama al 112 si necesitas asistencia urgente.</div>
 <section><h2 class="section-title">1. Agua y alimentación</h2><div class="group"><h3>Reserva básica</h3><div class="items">

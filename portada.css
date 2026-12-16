@@ -82,3 +82,5 @@ button:disabled{opacity:.55;cursor:default}
 #shortlist p{font-size:14px;color:#e0e6e1}
 #shortlist a{font-size:14px;padding:5px 0;text-underline-offset:4px}
 #shortlist a:last-child{font-weight:600;color:#ffbc91}
+.fridge{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;font-size:15px}
+.fridge a{color:var(--accent);text-underline-offset:3px}
