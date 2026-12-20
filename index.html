@@ -154,7 +154,7 @@ footer p{margin:6px 0;max-width:80ch}
 }
 </style>
 <script src="/consent.js" defer></script>
-<link rel="stylesheet" href="/portada.css?v=premium3">
+<link rel="stylesheet" href="/portada.css?v=premium4">
 </head>
 <body>
 
@@ -202,7 +202,7 @@ footer p{margin:6px 0;max-width:80ch}
     <div class="wrap">
       <div class="sec-h">
         <div>
-          <h2>Tu reserva en casa</h2>
+          <h2>Tu reserva en casa</h2><a href="#mi-kit" id="quick-budget" hidden>Destino y presupuesto ↓</a>
           <p>Ajusta los días, las mascotas y los móviles que quieras cargar. Para evacuar, prepara una mochila más ligera.</p>
         </div>
       </div>
@@ -219,7 +219,18 @@ footer p{margin:6px 0;max-width:80ch}
       </div>
       <div>
         <p class="note">Calculamos 3 L de agua por persona y día para beber y cocinar, más 1 L orientativo por mascota mediana. Ajusta según consumo, calor y necesidades de salud. La comida se estima con 2.000 kcal por adulto y 1.400 por niño al día. <a href="#fuentes">Consultar fuentes</a>.</p>
-        <div class="actions"><a class="cta" href="#lista">Revisar lo que me falta ↓</a></div>
+        <div id="mi-kit" hidden>
+          <h3>Mi kit</h3>
+          <div class="kit-fields">
+            <label>Destino<select id="purpose"><option value="home">Quedarme en casa</option><option value="away">Preparar la salida</option></select></label>
+            <label>Presupuesto disponible (€)<input id="limit" type="number" step="0.01" min="0" max="100000" placeholder="Opcional" inputmode="decimal"></label>
+          </div>
+          <p id="plan-details"></p>
+          <p id="balance" aria-live="polite"></p>
+          <p class="note">Añade el importe total de cada artículo pendiente en la lista. Solo se suman los importes anotados. Los datos se guardan en este navegador si lo permite.</p>
+          <a href="/presupuesto-kit-72-horas.html">Repartir presupuesto</a> · <a href="/comparativa-kits-emergencia.html#cobertura">Comparar kits para adultos</a>
+        </div>
+        <div class="actions"><a class="cta" data-analytics-event="kit_review" href="#lista">Revisar lo que me falta ↓</a></div>
       </div>
     </div>
   </section>
@@ -229,14 +240,15 @@ footer p{margin:6px 0;max-width:80ch}
     <div class="wrap">
       <div class="sec-h">
         <div>
-          <h2>Lista de compra para el kit de 72 horas</h2>
-          <p>Marca «Lo tengo» si ya cubres esa necesidad, aunque uses otro producto. La selección se guarda en este navegador si permite almacenamiento local.</p>
+          <h2>Mi lista de compra</h2>
+          <p>Marca «Lo tengo» si ya cubres esa necesidad. <a href="#mi-kit" id="kit-link" hidden>Ajustar destino y presupuesto</a></p>
           <p class="note">¿Prefieres comprar una mochila ya preparada? <a href="comparativa-kits-emergencia.html">Compara qué incluyen realmente los kits de 72 horas →</a></p>
         </div>
       </div>
 
       <p class="disclosure">Los enlaces a Amazon.es son de afiliado. Podemos obtener una comisión por compras que cumplan los requisitos. Compara el contenido de cada oferta antes de pagar.</p>
 
+      <div id="shortlist" hidden></div>
       <div class="progress">
         <strong id="percent"></strong><div class="bar"><i id="barFill"></i></div>
         <div class="txt" id="progressTxt" aria-live="polite"></div>
@@ -247,7 +259,8 @@ footer p{margin:6px 0;max-width:80ch}
         <button type="button" class="cta cta-secondary" id="print-order" data-analytics-event="shopping_list_print">Imprimir pendientes / PDF</button>
         <a href="/presupuesto-kit-72-horas.html">Calcular presupuesto</a>
       </div>
-      <div id="shortlist" hidden></div>
+
+      <p class="costline" id="list-cost" hidden></p>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
       <div class="prio-filter">
         <label><input type="checkbox" data-p="must" checked> Imprescindible</label>
@@ -793,26 +806,83 @@ function visibleItems(){
     && priorities.includes(it.p) && !(hideOwned.checked && have.has(keyOf(it))));
 }
 
+const purpose = document.getElementById("purpose");
+const limit = document.getElementById("limit");
+const prices = new Map();
+const savedPrices = store.get("kit72_prices", {});
+for (const it of ITEMS) {
+  const cents = savedPrices?.[keyOf(it)];
+  if (Number.isSafeInteger(cents) && cents >= 0 && cents <= 10000000) prices.set(keyOf(it), cents);
+}
+function keyOf(it){ return it.c + ":" + it.n; }
+const money = cents => (cents/100).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const savedLimit = store.get("kit72_limit", null);
+if (Number.isSafeInteger(savedLimit) && savedLimit >= 0 && savedLimit <= 10000000) limit.value = savedLimit / 100;
+if (store.get("kit72_purpose","home") === "away") purpose.value = "away";
+document.getElementById("mi-kit").hidden = false; document.getElementById("kit-link").hidden = false; document.getElementById("quick-budget").hidden = false;
+
+function subtotal(items){
+  const annotated = items.filter(it=>prices.has(keyOf(it)));
+  const cents = annotated.reduce((sum,it)=>sum+prices.get(keyOf(it)),0);
+  return {cents, count:annotated.length};
+}
+function syncCosts(){
+  const pendingItems = ITEMS.filter(it=>applies(it) && !have.has(keyOf(it)));
+  const {cents,count} = subtotal(pendingItems);
+  let text = 'Total anotado: ' + money(cents) + ' · ' + count + ' de ' + pendingItems.length + ' pendientes con importe.';
+  if (!limit.validity.valid) text += ' Revisa el presupuesto.';
+  else if (limit.value !== "") {
+    const diff = Math.round(limit.valueAsNumber*100) - cents;
+    text += (diff < 0 ? ' Exceso: ' : ' Saldo provisional: ') + money(Math.abs(diff)) + '.';
+  }
+  document.getElementById("balance").textContent = text;
+  const line = document.getElementById("list-cost");
+  line.hidden = false;
+  line.textContent = 'Lista completa · ' + text;
+}
+limit.oninput = () => {
+  store.set("kit72_limit",limit.value && limit.validity.valid ? Math.round(limit.valueAsNumber*100) : null);
+  syncCosts();
+};
+purpose.onchange = () => {
+  store.set("kit72_purpose",purpose.value);
+  renderShortlist();
+};
+document.getElementById("catalog").addEventListener("input",e=>{
+  if (!e.target.matches("[data-cost]")) return;
+  const input = e.target, key = input.dataset.cost;
+  if (input.value && input.validity.valid) prices.set(key,Math.round(input.valueAsNumber*100));
+  else prices.delete(key);
+  input.nextElementSibling.hidden = input.validity.valid;
+  store.set("kit72_prices",Object.fromEntries(prices));
+  syncCosts();
+});
+window.addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });
+
 printOrder.onclick = () => {
   const items = visibleItems().filter(it => !have.has(keyOf(it)));
   if (!items.length) return;
   const target = document.getElementById("shopping");
   const results = [...document.querySelectorAll("#results .res")].slice(0,3)
     .map(box => box.querySelector(".k").textContent + " · " + box.querySelector(".v").textContent);
+  const selected = subtotal(items);
   target.innerHTML = `<h2 class="print-title">Mi lista de pendientes</h2>
     <p>Kitde72h.eu · ${calcState.dias} días · ${new Date().toLocaleDateString("es-ES")}</p>
-    <p>Reserva total estimada antes de descontar existencias<br>${results.join(" / ")}</p>
+    <p>${purpose.selectedOptions[0].textContent} · Adultos: ${calcState.adultos} · Menores de 12: ${calcState.ninos} · Mascotas: ${calcState.mascotas}</p>
+    <p>Presupuesto disponible: ${limit.value && limit.validity.valid ? money(Math.round(limit.valueAsNumber*100)) : "sin indicar"}</p><p>Selección impresa: ${money(selected.cents)} · ${selected.count} de ${items.length} artículos con importe.</p>
+    <p>${document.getElementById("list-cost").textContent}</p>
+    <p>Reserva del hogar antes de descontar existencias. Para salir, revisa el peso de la mochila por separado.<br>${results.join(" / ")}</p>
     <p>Solo se incluyen los artículos pendientes de la selección actual. Comprueba en casa qué puedes reutilizar.</p>
     ${filters.map(x => {
       const group = items.filter(it => it.p === x.dataset.p);
-      return group.length ? `<h2>${PLABEL[x.dataset.p]}</h2><ul>${group.map(it => `<li>${it.n}</li>`).join("")}</ul>` : "";
+      return group.length ? `<h2>${PLABEL[x.dataset.p]}</h2><ul>${group.map(it => `<li>${it.n}${prices.has(keyOf(it)) ? " · "+money(prices.get(keyOf(it))) : ""}</li>`).join("")}</ul>` : "";
     }).join("")}`;
   document.body.classList.add("print-shopping");
   window.print();
 };
 window.addEventListener("afterprint", () => document.body.classList.remove("print-shopping"));
 const PLABEL = {must:"Imprescindible", rec:"Recomendable", extra:"Extra"};
-const keyOf = it => it.c + ":" + it.n;
+
 
 function renderChips(){
   const all = [{id:"all", em:"", name:"Todo"}, ...CATS];
@@ -884,7 +954,9 @@ function renderCatalog(){
           <label class="have-toggle"><input type="checkbox" aria-label="Lo tengo: ${it.n}" data-key="${k}" ${h ? "checked" : ""}> Lo tengo</label>
           ${it.q ? `<a class="buy" aria-label="Buscar en Amazon: ${it.n}" href="${amz(it.q)}" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon</a>`
             : `<a href="/${it.guide}.html">${it.link}</a>`}
-        </div></article>`;
+        </div>
+        ${h ? "" : `<label class="price">Importe (€)<input aria-label="Importe en euros de ${it.n}" data-cost="${k}" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="Opcional" value="${prices.has(k)?prices.get(k)/100:''}"><small hidden>Usa un importe entre 0 y 100.000 € con hasta dos decimales.</small></label>`}
+        </article>`;
     }).join("")}</div></section>`;
   }).join("");
   document.getElementById("catalog").innerHTML = html || `<p class="empty">No hay artículos con estos filtros.</p>`;
@@ -903,20 +975,34 @@ function renderCatalog(){
 // En la vista completa destacamos solo equipo pendiente, sin asumir precios ni existencias.
 function renderShortlist(){
   const target = document.getElementById("shortlist");
-  const options = [
+  syncCosts();
+  const away = purpose.value === "away";
+  const family = calcState.ninos || calcState.mascotas;
+  const people = calcState.adultos + calcState.ninos;
+  document.getElementById("plan-details").innerHTML =
+    `<strong>${people} ${people===1?"persona":"personas"} · ${calcState.dias} días</strong> · Mascotas: ${calcState.mascotas}. ` +
+    (away ? 'Las cantidades de arriba son para casa. <a href="/mochila-72-horas.html#calculo">Calcula el peso de la mochila</a> antes de salir.' :
+     'Empieza por comprobar el agua y la comida que ya tienes.') +
+    (family ? ' <a href="/planificador-familiar.html">Preparar el plan familiar</a>.' : '');
+  const options = away ? [
+    ["Mochila de 30–40 litros","Mochila","Revisa primero el peso del equipo.","mochila-72-horas"],
+    ["Linterna frontal LED","Frontal","Para tener las manos libres.","linterna-apagon"],
+    ["Funda impermeable para documentos","Documentos","Reúne las copias que necesitarás.","checklist-emergencia-72-horas"]
+  ] : [
     ["Linterna frontal LED","Linterna","Prueba el modo bajo y revisa las pilas.","linterna-apagon"],
     ["Radio portátil FM","Radio FM","Comprueba que admita pilas estándar.","radio-emergencia"],
     ["Batería externa para el móvil","Batería externa","Suma la capacidad de las que ya tienes.","bateria-externa-apagon"]
   ];
+  if (calcState.mascotas) options.push(["Comedero y bebedero plegables","Mascotas","Comprueba los recipientes de tu mascota.","planificador-familiar"]);
   const cards = options.map(([name,title,tip,path]) => {
     const item = ITEMS.find(it => it.n===name);
-    if (!item || !applies(item) || have.has(keyOf(item))) return "";
+    if (!item || !item.q || !applies(item) || have.has(keyOf(item))) return "";
     return `<article><h4>${title}</h4><p>${tip}</p>
-      <a href="/${path}.html">Cómo elegir</a>
+      <a href="/${path}.html${path==="radio-emergencia" ? "#modelos" : ""}">Cómo elegir</a>
       <a href="${amz(item.q)}" aria-label="Ver ${title} en Amazon" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon →</a></article>`;
   }).join("");
   target.hidden = !cards || activeCat!=="all" || hideOwned.checked || filters.some(x=>!x.checked);
-  target.innerHTML = cards ? `<h3>Para un apagón en casa</h3><div>${cards}</div>` : "";
+  target.innerHTML = cards ? `<h3>${away ? "Para la salida" : "Para un apagón en casa"} · pendientes</h3><div>${cards}</div>` : "";
 }
 
 function renderProgress(){

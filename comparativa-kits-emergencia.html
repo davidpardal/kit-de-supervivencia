@@ -55,6 +55,7 @@
 <section id="cobertura" class="panel" aria-labelledby="check-title">
 <h2 id="check-title">¿Cuánto te falta para cubrir 72 horas?</h2>
 <p>Elige una ficha o introduce los datos de otro kit. Comparamos el contenido de <strong>una sola unidad</strong> con 4,5 L de agua para beber y 6.000 kcal orientativas por adulto durante tres días. Ajusta la comida a tus necesidades. El agua para cocinar va aparte.</p>
+<p id="from-home" class="note" hidden></p>
 <div class="kit-fields">
 <label>Kit de referencia<select id="pack">
 <option value="base">Lyophilise 72h</option>
@@ -74,6 +75,17 @@
 <script>
 const pack = document.getElementById("pack");
 const adults = document.getElementById("people");
+const originNote = document.getElementById("from-home");
+try {
+  const home = JSON.parse(localStorage.getItem("kit72_calc"));
+  if (Number.isInteger(home?.adultos) && home.adultos >= 1 && home.adultos <= 12) {
+    adults.value = home.adultos;
+    originNote.hidden = false;
+    originNote.textContent = "Adultos al abrir la comparativa: " + home.adultos +
+      ". Aquí se calculan solo adultos durante 72 horas. No se incluyen menores de 12 años, mascotas ni agua para cocinar. Los cambios aquí no modifican tu hogar.";
+  }
+} catch {}
+
 const litres = document.getElementById("litres");
 const energy = document.getElementById("energy");
 const contents = {base:[1.5,1500],ready:[0.75,2400],evakit:["",""],custom:["",""]};

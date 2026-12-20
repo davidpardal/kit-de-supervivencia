@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/herramientas.css">
 <script src="/herramientas.js" defer></script>
 </head><body><header><a href="/">Kit de 72h · Inicio</a></header><main><h1>Calculadora de presupuesto para un kit de 72 horas</h1>
-<p class="k72-jump"><a href="#calculo">¿Cuánto te queda para completar el kit? ↓</a></p><p>Empieza por revisar lo que ya tienes. Esta herramienta reparte un presupuesto orientativo entre categorías pendientes; no calcula precios reales ni garantiza suministros suficientes.</p><section><label for="budget">Presupuesto disponible (€)</label><input id="budget" type="number" min="0" max="100000" step="1" value="100"><fieldset><legend>¿Qué categorías necesitas completar?</legend><label><input type="checkbox" value="agua" checked> Agua y alimentación</label><label><input type="checkbox" value="energia" checked> Iluminación y energía</label><label><input type="checkbox" value="radio" checked> Radio y comunicación</label><label><input type="checkbox" value="higiene" checked> Higiene y primeros auxilios</label></fieldset><button id="calculate" type="button" data-analytics-event="budget_calculate">Calcular reparto</button><div id="result" aria-live="polite"></div></section><section>
+<p class="k72-jump"><a href="#calculo">¿Cuánto te queda para completar el kit? ↓</a></p><p>Empieza por revisar lo que ya tienes. Esta herramienta reparte un presupuesto orientativo entre categorías pendientes; no calcula precios reales ni garantiza suministros suficientes.</p><section><label for="budget">Presupuesto disponible en Mi kit (€)</label><input id="budget" type="number" min="0" max="100000" step="0.01" value="100"><p>Este límite se comparte con <a href="/#mi-kit">Mi kit</a> en este navegador. El reparto por categorías es orientativo. Los importes de los artículos se consultan en <a href="/#lista">tu lista</a>.</p><fieldset><legend>¿Qué categorías necesitas completar?</legend><label><input type="checkbox" value="agua" checked> Agua y alimentación</label><label><input type="checkbox" value="energia" checked> Iluminación y energía</label><label><input type="checkbox" value="radio" checked> Radio y comunicación</label><label><input type="checkbox" value="higiene" checked> Higiene y primeros auxilios</label></fieldset><button id="calculate" type="button" data-analytics-event="budget_calculate">Calcular reparto</button><div id="result" aria-live="polite"></div></section><section>
 <h2>Ejemplo de presupuesto para un kit de 100 €</h2>
 <p>Si partes de cero, la calculadora reserva 40 € para agua y alimentación, 25 € para luz y energía, 15 € para comunicación y 20 € para higiene y primeros auxilios. Son límites para organizar la compra. Los precios reales dependen de la tienda y de cuántas personas haya en casa.</p>
 <p>Si ya tienes una radio, desmarca comunicación. El peso de las categorías restantes suma 85. La parte de agua y comida pasa a ser 40 de 85, unos 47 € de cada 100 €. El último bloque absorbe los céntimos de redondeo.</p>
@@ -35,5 +35,23 @@
 <section><h2>Antes de comprar</h2><p>Comprueba las cantidades necesarias con la <a href="/#calculadora">calculadora del hogar</a> y la <a href="/checklist-emergencia-72-horas.html">checklist gratuita</a>. Prioriza agua potable, alimentos adecuados y medicación habitual. Si el dinero no alcanza, no reduzcas las necesidades esenciales para ajustarlas al reparto.</p><p>En una emergencia sigue las indicaciones oficiales de Protección Civil.</p><small>Las guías enlazadas pueden contener enlaces de afiliación de Amazon.</small></section></main><footer><a href="/politica-cookies.html">Política de cookies</a> · <button type="button" onclick="k72OpenCookies()">Preferencias de cookies</button></footer><script>
 const categories={agua:{name:"Agua y alimentación",weight:40,links:[["Agua","/almacenar-agua-emergencia.html"],["Alimentos","/comida-emergencia.html"]]},energia:{name:"Iluminación y energía",weight:25,links:[["Linternas","/linterna-apagon.html"],["Baterías externas","/bateria-externa-apagon.html"]]},radio:{name:"Radio y comunicación",weight:15,links:[["Radios","/radio-emergencia.html"]]},higiene:{name:"Higiene y primeros auxilios",weight:20,links:[["Lista completa","/#lista"]]}};
 function calculate(){const input=document.getElementById("budget"),out=document.getElementById("result");out.replaceChildren();if(!input.checkValidity()||input.value===""){out.textContent="Introduce un presupuesto válido.";return;}const selected=[...document.querySelectorAll("fieldset input:checked")].map(x=>categories[x.value]);if(!selected.length){out.textContent="No hay categorías pendientes seleccionadas.";return;}const cents=Math.round(Number(input.value)*100),total=selected.reduce((a,x)=>a+x.weight,0);let remaining=cents;const list=document.createElement("ul");selected.forEach((x,i)=>{const amount=i===selected.length-1?remaining:Math.floor(cents*x.weight/total);remaining-=amount;const li=document.createElement("li");li.textContent=x.name+": "+(amount/100).toLocaleString("es-ES",{style:"currency",currency:"EUR"})+" · ";x.links.forEach(([name,url],j)=>{if(j)li.append(" / ");const a=document.createElement("a");a.href=url;a.textContent=name;a.dataset.analyticsEvent="budget_guide_click";li.append(a);});list.append(li);});out.append(list);}
+const sharedBudget = document.getElementById("budget");
+try {
+  const cents = JSON.parse(localStorage.getItem("kit72_limit"));
+  if (Number.isSafeInteger(cents) && cents >= 0 && cents <= 10000000) {
+    sharedBudget.value = cents/100;
+    const simulator = document.querySelector(".k72-fields input");
+    simulator.value = sharedBudget.value;
+    document.querySelectorAll(".k72-fields input").forEach(i => {if(i !== simulator)i.value=0;});
+  }
+} catch {}
+sharedBudget.addEventListener("input", () => {
+  try {
+    if (sharedBudget.value && sharedBudget.validity.valid)
+      localStorage.setItem("kit72_limit", JSON.stringify(Math.round(sharedBudget.valueAsNumber*100)));
+    else localStorage.removeItem("kit72_limit");
+  } catch {}
+  calculate();
+});
 document.getElementById("calculate").addEventListener("click",calculate);calculate();
 </script></body></html>
