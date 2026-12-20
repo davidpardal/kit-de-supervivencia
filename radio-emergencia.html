@@ -44,7 +44,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <script src="/consent.js" defer></script>
 <link rel="stylesheet" href="/herramientas.css">
 <script src="/herramientas.js" defer></script>
-</head>
+<style>.pick [data-radio]{background:#09251a;color:#fff;border:0;border-radius:6px;padding:12px;cursor:pointer;font:inherit;margin:10px 0}.pick a{overflow-wrap:anywhere}</style></head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Kit de <b>72h</b></a><nav><a href="/#calculadora">Calculadora</a><a href="/mochila-72-horas.html">Mochila</a><a href="/comparativa-kits-emergencia.html">Comparativa</a><a href="/que-hacer-ante-un-apagon.html">Apagón</a></nav></div></header>
 <main class="wrap">
@@ -83,7 +83,32 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <li><strong>Linterna integrada</strong>: útil, pero no sustituye a un frontal.</li>
 <li>Desconfía de quien promete «cargar el móvil» solo con la manivela: sirve para emergencias de minutos, no para cargas completas.</li></ul></div>
 
-<h2>Qué comprar</h2>
+<h2 id="modelos">Dos radios a pilas para comparar</h2>
+<p>Si quieres llevarla en el bolsillo, la ICF-P26 necesita una pila menos. Para casa, la ICF-506 tiene un altavoz de mayor diámetro. Las dos reciben AM y FM.</p>
+<p>Datos de las fichas de Sony, sin prueba propia. La autonomía con altavoz es orientativa. Los enlaces de afiliado buscan el modelo en Amazon.es y pueden mostrar otras referencias. Comprueba el modelo y el precio antes de comprar.</p>
+<div class="picks">
+  <article class="pick"><h3>Sony ICF-P26</h3><p>2 pilas AA · Altavoz de 57 mm · Unas 100 horas en FM con altavoz.</p>
+    <a href="https://www.sony.es/electronics/support/audio-video-radios/icf-p26/specifications">Ficha de Sony ICF-P26</a>
+    <button type="button" data-analytics-event="radio_preset" data-radio="2,100" hidden>Calcular pilas para la ICF-P26</button>
+    <a class="buy" href="https://www.amazon.es/s?k=Sony+ICF-P26&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar ICF-P26 en Amazon</a></article>
+  <article class="pick"><h3>Sony ICF-506</h3><p>3 pilas AA · Altavoz de unos 10 cm · Unas 35 horas en FM con altavoz.</p>
+    <a href="https://www.sony.es/electronics/support/audio-video-radios/icf-506/specifications">Ficha de Sony ICF-506</a>
+    <button type="button" data-analytics-event="radio_preset" data-radio="3,35" hidden>Calcular pilas para la ICF-506</button>
+    <a class="buy" href="https://www.amazon.es/s?k=Sony+ICF-506&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar ICF-506 en Amazon</a></article>
+</div>
+<script>
+document.querySelectorAll("[data-radio]").forEach(button => {
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const fields = document.querySelectorAll("#calculo input");
+    [fields[0].value,fields[1].value] = button.dataset.radio.split(",");
+    fields[0].dispatchEvent(new Event("input",{bubbles:true}));
+    fields[2].focus({preventScroll:true});
+    document.getElementById("calculo").scrollIntoView();
+  });
+});
+</script>
+<h2>Otras opciones y accesorios</h2>
 <div class="picks">
 <div class="pick"><span class="for">La básica</span><h3>Radio de bolsillo FM/AM a pilas</h3><p>Lo mínimo que debería haber en cada casa. Barata y con mucha autonomía.</p><a class="buy" href="https://www.amazon.es/s?k=radio%20portatil%20pilas%20fm%20am&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
 <div class="pick"><span class="for">La completa</span><h3>Radio de emergencia manivela + solar</h3><p>Elige una que también acepte pilas AA o AAA. Linterna y USB como extra.</p><a class="buy" href="https://www.amazon.es/s?k=radio%20emergencia%20manivela%20solar%20pilas&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
