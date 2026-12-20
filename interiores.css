@@ -1,0 +1,44 @@
+@media screen {
+  body {background:#f9f7ef;color:#09251a;--ink:#09251a;--muted:#46594e;--line:#dbded4;--soft:#ffebda}
+  body>header,body>header.top {background:#09251a;color:#fff;border:0}
+  body>header .wrap {height:auto;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px;box-sizing:border-box}
+  body>header a,body>header .logo,body>header nav a {color:#fff;text-decoration:none}
+  body>header .logo {display:inline-flex;align-items:center;gap:10px;font:800 21px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.045em}
+  body>header a:hover {color:#ffaf6d}
+  main h1,main h2 {font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.036em;text-wrap:balance}
+  main h1 {font-size:clamp(34px,6vw,61px);max-width:23ch}
+  main .hero .eyebrow,.guide-kicker {display:inline-block;font:700 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;background:none;color:#893609;border-radius:0;padding:0 0 0 12px;border-left:3px solid #ff801f}
+  main .hero .lead {color:#344d40;line-height:1.6}
+  main .panel,main .k72-tool {background:white}
+  main :focus-visible,body>header a:focus-visible {outline:3px solid #da6312;outline-offset:3px}
+  @media(prefers-reduced-motion:no-preference) {
+    main h1 {animation:openGuide .4s ease-out}
+    @keyframes openGuide {from{transform:translateY(7px);opacity:.5}}
+    .guide-card {transition:transform .2s}
+  }
+  @media(hover:hover) {.guide-card:hover {transform:translateY(-3px)}}
+}
+.guide-block {margin:32px 0;padding:clamp(16px,3vw,30px);border:1px solid #ccd5c9;border-radius:16px;background:#eef2e9;color:#09251a;scroll-margin-top:100px}
+.guide-block h2 {margin:12px 0;font-size:clamp(27px,4vw,36px)}
+.guide-block a {color:#78320b;text-underline-offset:3px}
+.guide-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin-block:18px}
+.guide-card {background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:start;gap:12px;min-width:0}
+.guide-card h3 {font:normal 26px/1.1 Georgia,serif;margin:0}
+.guide-card p {margin:0 auto auto 0}
+.guide-block button,.guide-block a.shop-link,.budget-choices button {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#09251a;border-radius:8px;color:white;font:600 15px/1.35 Inter,system-ui,sans-serif;padding:10px 15px;cursor:pointer;border:none;text-decoration:none;white-space:normal}
+.guide-block a.shop-link,.budget-choices button[aria-pressed=true] {background:#ff882f;color:#09251a}
+.guide-block label {font:600 15px/1.5 Inter,system-ui,sans-serif;display:block}
+.guide-block input[type=number] {box-sizing:border-box;display:block;font:inherit;font-size:17px;width:100%;min-width:0;padding:11px;border:1px solid #84968a;border-radius:6px;margin-top:6px;background:white;color:#09251a}
+.guide-block output {display:block;border-top:1px solid #b6c4b8;padding-top:14px;font-weight:700}
+.guide-block label:has(input[type=checkbox]) {padding:10px 0;cursor:pointer}
+.guide-block input[type=checkbox] {width:18px;height:18px;vertical-align:middle;accent-color:#145036}
+.budget-choices {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.budget-choices button {flex:1}
+@media print {.guide-block button,.guide-block a.shop-link,.budget-choices{display:none}}
+@media screen {
+  body>header.top nav a,body>header nav a:visited {color:#fff}
+  body>header.top nav a:hover,body>header nav a:hover {color:#ffaf6d}
+  main .hero h1 {font-weight:400;max-width:23ch}
+  main .k72-jump a {font-size:16px;color:#85340a;font-weight:600;text-underline-offset:3px;text-wrap:pretty}
+  main .guide-block a.shop-link {color:#09251a}
+}

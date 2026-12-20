@@ -26,13 +26,14 @@
     var a = ev.target.closest && ev.target.closest('a[href*="amazon."]');
     if (!a || !loaded) return;
     var label = (a.closest(".item, .pick, .panel, article") || a).querySelector("h3, h4");
-    var placement = a.closest("#shortlist") ? "shortlist" :
+    var product = a.dataset.model || a.dataset.q || new URL(a.href).searchParams.get("k");
+    var placement = a.dataset.model ? "model_comparison" : a.closest("#shortlist") ? "shortlist" :
       a.closest("#catalog") ? "catalog" : a.closest("table") ? "table" :
       a.closest(".pick") ? "guide_pick" : "guide";
     gtag("event", "amazon_click", {
       link_placement: placement,
       link_url: a.href,
-      item_name: (a.dataset.q || (label ? label.textContent : a.textContent)).trim().slice(0, 100),
+      item_name: (product || (label ? label.textContent : a.textContent)).trim().slice(0, 100),
       page_path: location.pathname,
       transport_type: "beacon"
     });
