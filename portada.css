@@ -68,6 +68,7 @@ html{scroll-padding-top:76px}
   body.print-shopping #shopping{display:block;font:11pt/1.4 system-ui}
   #shopping li{break-inside:avoid;list-style:"☐  ";margin:.4em 0}
   #shopping ul{padding-left:22px}
+  #shopping h2.print-title{font-size:2em;margin:.67em 0}
 }
 .cat-head{display:flex;align-items:baseline;gap:4px 20px;flex-wrap:wrap;margin-bottom:12px}
 .cat-head h3{margin:0}
