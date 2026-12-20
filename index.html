@@ -155,6 +155,8 @@ footer p{margin:6px 0;max-width:80ch}
 </style>
 <script src="/consent.js" defer></script>
 <link rel="stylesheet" href="/portada.css?v=premium4">
+<link rel="stylesheet" href="/informe.css">
+<script src="/informe.js" defer></script>
 </head>
 <body>
 
@@ -164,6 +166,7 @@ footer p{margin:6px 0;max-width:80ch}
     <button id="menuToggle" aria-expanded="false" aria-controls="primary" hidden>Menú <svg width="19" height="14" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M0 2H19M0 8H19"/></svg></button>
     <nav id="primary" aria-label="Principal">
       <a href="#calculadora">Calculadora</a>
+      <a id="report-nav" href="#informe" data-analytics-event="report_open" hidden>Mi informe</a>
       <a href="#lista">Lista de compra</a>
       <a href="#guias">Guías</a>
       <a href="/planificador-familiar.html">Plan familiar</a>
@@ -202,7 +205,7 @@ footer p{margin:6px 0;max-width:80ch}
     <div class="wrap">
       <div class="sec-h">
         <div>
-          <h2>Tu reserva en casa</h2><a href="#mi-kit" id="quick-budget" hidden>Destino y presupuesto ↓</a>
+          <h2>Tu reserva en casa</h2><a href="#mi-kit" id="quick-budget" hidden>Destino, presupuesto e informe ↓</a>
           <p>Ajusta los días, las mascotas y los móviles que quieras cargar. Para evacuar, prepara una mochila más ligera.</p>
         </div>
       </div>
@@ -230,7 +233,30 @@ footer p{margin:6px 0;max-width:80ch}
           <p class="note">Añade el importe total de cada artículo pendiente en la lista. Solo se suman los importes anotados. Los datos se guardan en este navegador si lo permite.</p>
           <a href="/presupuesto-kit-72-horas.html">Repartir 50, 100, 200 € u otro importe</a> · <a href="/comparativa-kits-emergencia.html#cobertura">Comparar kits para adultos</a> · <a href="/comparativa-kits-emergencia.html#familia">Kits para cuatro</a>
         </div>
-        <div class="actions"><a class="cta" data-analytics-event="kit_review" href="#lista">Revisar lo que me falta ↓</a></div>
+        <details id="informe" hidden>
+<summary><span class="meter" aria-hidden="true"><span><b id="score">0</b> / 100</span></span>
+<span class="report-heading"><span class="report-tag">Mi kit · Informe familiar</span>
+<strong id="score-text" aria-live="polite"></strong><span id="first-step"></span></span>
+<span class="report-toggle"><span>Ver informe</span><span>Cerrar</span></span></summary>
+<div class="report-content">
+<div id="profile"></div>
+<p class="report-help">Cada comprobación vale lo mismo. Dividimos las confirmadas entre las aplicables y redondeamos sobre 100. Los extras y los precios no suman puntos. Es una autoevaluación orientativa, sin certificación oficial. Incluso con 100 puntos, revisa las cantidades y sigue los avisos de las autoridades.</p>
+<div class="report-grid">
+<div><h3>Qué tienes cubierto</h3><p>Marca las necesidades que ya resuelves con tu equipo o una alternativa. La lista de abajo se actualizará también.</p>
+<div id="home-checks"></div>
+<h3>Qué queda por hacer</h3><p>Confirma estas tareas para tu hogar actual. Revísalas si cambias la composición, los días o el destino.</p>
+<div id="plan-checks"></div></div>
+<div><div class="order-block"><h3>Compras por prioridad</h3><p>Revisa antes de comprar. Aquí solo aparecen los básicos pendientes y, si vas a salir, la mochila. La medicación se revisa aparte.</p>
+<div id="priority-list"></div><div id="report-cost"></div></div>
+<p id="report-guide"></p>
+<a href="#calculadora">Ajustar personas, días y destino ↑</a></div>
+</div>
+<div class="report-actions"><button type="button" class="cta" id="report-print" data-analytics-event="report_print">Imprimir o guardar PDF</button>
+<button type="button" id="report-share">Copiar enlace al test</button></div>
+<p id="report-message" role="status">Solo se comparte el enlace al test. Tus respuestas y precios se quedan en este navegador.</p>
+<input hidden readonly id="report-url" aria-label="Enlace al test sin respuestas">
+</div></details>
+<div class="actions"><a class="cta" data-analytics-event="kit_review" href="#lista">Revisar lo que me falta ↓</a></div>
       </div>
     </div>
   </section>
@@ -255,6 +281,7 @@ footer p{margin:6px 0;max-width:80ch}
       </div>
 
       <div class="tools">
+        <a href="#informe" id="report-jump" hidden>Ver informe familiar ↑</a>
         <button type="button" class="cta" id="pending" aria-pressed="false" data-analytics-event="show_essentials">Ver básicos pendientes</button>
         <button type="button" class="cta cta-secondary" id="print-order" data-analytics-event="shopping_list_print">Imprimir pendientes / PDF</button>
         <a href="/presupuesto-kit-72-horas.html">Calcular presupuesto</a>
@@ -840,6 +867,7 @@ function syncCosts(){
   const line = document.getElementById("list-cost");
   line.hidden = false;
   line.textContent = 'Lista completa · ' + text;
+  if (typeof window.refreshFamilyReport === 'function') window.refreshFamilyReport();
 }
 limit.oninput = () => {
   store.set("kit72_limit",limit.value && limit.validity.valid ? Math.round(limit.valueAsNumber*100) : null);
