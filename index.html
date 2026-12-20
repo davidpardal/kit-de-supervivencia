@@ -799,7 +799,7 @@ printOrder.onclick = () => {
   const target = document.getElementById("shopping");
   const results = [...document.querySelectorAll("#results .res")].slice(0,3)
     .map(box => box.querySelector(".k").textContent + " · " + box.querySelector(".v").textContent);
-  target.innerHTML = `<h1>Mi lista de pendientes</h1>
+  target.innerHTML = `<h2 class="print-title">Mi lista de pendientes</h2>
     <p>Kitde72h.eu · ${calcState.dias} días · ${new Date().toLocaleDateString("es-ES")}</p>
     <p>Reserva total estimada antes de descontar existencias<br>${results.join(" / ")}</p>
     <p>Solo se incluyen los artículos pendientes de la selección actual. Comprueba en casa qué puedes reutilizar.</p>
