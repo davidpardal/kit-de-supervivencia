@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Kit de emergencia de 72 horas: lista y calculadora para casa">
 <meta name="twitter:description" content="Calcula agua, comida y batería para tres días. Marca lo que tienes, imprime tu lista de compra y compara kits de emergencia para casa en España.">
 <meta name="twitter:image" content="https://kitde72h.eu/og.jpg">
-<meta name="theme-color" content="#e8590c">
+<meta name="theme-color" content="#09251a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -154,14 +154,15 @@ footer p{margin:6px 0;max-width:80ch}
 }
 </style>
 <script src="/consent.js" defer></script>
-<link rel="stylesheet" href="/portada.css">
+<link rel="stylesheet" href="/portada.css?v=premium2">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio">Kit de <b>72h</b></a>
-    <nav aria-label="Principal">
+    <a class="logo" href="#inicio"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M2 28 17 4l15 24H2Z" fill="none" stroke="#ff832e" stroke-width="4" stroke-linejoin="round"/><path d="m12 28 7-11 7 11" fill="none" stroke="white" stroke-width="3"/><circle cx="31" cy="6" r="4" fill="#ff832e"/></svg>Kit de 72h</a>
+    <button id="menuToggle" aria-expanded="false" aria-controls="primary" hidden>Menú <svg width="19" height="14" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M0 2H19M0 8H19"/></svg></button>
+    <nav id="primary" aria-label="Principal">
       <a href="#calculadora">Calculadora</a>
       <a href="#lista">Lista de compra</a>
       <a href="#guias">Guías</a>
@@ -172,35 +173,37 @@ footer p{margin:6px 0;max-width:80ch}
 </header>
 
 <main id="inicio">
+  <div class="cover">
   <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Guía para hogares en España</span>
-      <h1>Kit de emergencia de <span>72 horas</span></h1>
-      <p class="lead">Para dos personas, empieza con 18 litros de agua para beber y cocinar durante tres días. Ajusta las cantidades a tu casa y marca lo que ya tienes.</p>
+    <div class="intro">
+      <span class="eyebrow">Kit de emergencia para el hogar</span>
+      <h1>Prepara tu casa<br>para <em>72 horas</em></h1>
+      <p class="lead">Calcula tu reserva, marca lo que ya tienes y compra solo lo que te falta.</p>
+    </div>
+    <div class="photo">
+      <img src="/media/reserva-72h.webp" alt="Mochila naranja y material de emergencia para el hogar" width="1200" height="800" fetchpriority="high">
+    </div>
+    <div class="quick">
+      <div id="household"></div>
       <div class="actions">
-        <a class="cta" href="#calculadora">Calcular mi kit ↓</a>
-        <a class="cta cta-secondary" href="#lista">Ver la lista</a>
+        <a class="cta" href="#calculadora">Calcular mi kit <span aria-hidden="true">→</span></a>
+        <a class="cta cta-secondary" href="#lista">Ver mi lista</a>
       </div>
     </div>
-    <img src="/media/kit-emergencia-72h.webp" alt="Mochila, agua, radio portátil, linterna, botiquín y conservas" width="960" height="768" fetchpriority="high">
+  </div>
   </div>
   <nav class="wrap paths" aria-label="Cómo preparar el kit">
-    <a href="/presupuesto-kit-72-horas.html"><small>Por piezas</small><strong>Repartir mi presupuesto</strong></a>
+    <a href="/presupuesto-kit-72-horas.html"><small>Por piezas</small><strong>Ajustar presupuesto</strong></a>
     <a href="/comparativa-kits-emergencia.html"><small>Kit ya preparado</small><strong>Comparar tres kits</strong></a>
     <a href="/mochila-72-horas.html"><small>Si toca salir</small><strong>Preparar la mochila</strong></a>
   </nav>
 
-  <aside class="wrap fridge">
-    <strong>Para la nevera</strong>
-    <a href="/checklist-emergencia-72-horas.html#ficha">Ficha de 72 horas en PDF · 1 página</a>
-    <a href="/planificador-familiar.html">Crear el plan familiar</a>
-  </aside>
   <section id="calculadora">
     <div class="wrap">
       <div class="sec-h">
         <div>
-          <h2>¿Cuánto necesita tu casa?</h2>
-          <p>Estimación para la reserva en casa. Para evacuar, prepara una mochila más ligera.</p>
+          <h2>Tu reserva en casa</h2>
+          <p>Ajusta los días, las mascotas y los móviles que quieras cargar. Para evacuar, prepara una mochila más ligera.</p>
         </div>
       </div>
       <noscript><p>Para ajustar las cantidades y guardar tu selección necesitas JavaScript. Puedes consultar la lista completa abajo o <a href="/checklist-emergencia-72-horas.html">imprimir la checklist</a>.</p><style>.calc .panel,.tools,.progress,.prio-filter,.have-toggle{display:none}</style></noscript>
@@ -233,9 +236,9 @@ footer p{margin:6px 0;max-width:80ch}
       </div>
 
       <p class="disclosure">Los enlaces a Amazon.es son de afiliado. Podemos obtener una comisión por compras que cumplan los requisitos. Compara el contenido de cada oferta antes de pagar.</p>
-      <div id="shortlist" hidden></div>
+
       <div class="progress">
-        <div class="bar"><i id="barFill"></i></div>
+        <strong id="percent"></strong><div class="bar"><i id="barFill"></i></div>
         <div class="txt" id="progressTxt" aria-live="polite"></div>
       </div>
 
@@ -244,6 +247,7 @@ footer p{margin:6px 0;max-width:80ch}
         <button type="button" class="cta cta-secondary" id="print-order" data-analytics-event="shopping_list_print">Imprimir pendientes / PDF</button>
         <a href="/presupuesto-kit-72-horas.html">Calcular presupuesto</a>
       </div>
+      <div id="shortlist" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
       <div class="prio-filter">
         <label><input type="checkbox" data-p="must" checked> Imprescindible</label>
@@ -525,6 +529,11 @@ footer p{margin:6px 0;max-width:80ch}
   </section>
 
   <!-- Guías -->
+  <aside class="wrap fridge">
+    <strong>Para la nevera</strong>
+    <a href="/checklist-emergencia-72-horas.html#ficha">Ficha de 72 horas en PDF · 1 página</a>
+    <a href="/planificador-familiar.html">Crear el plan familiar</a>
+  </aside>
   <section id="guias">
     <div class="wrap">
       <div class="sec-h"><div><h2>Guías</h2><p>Para empezar, consulta <a href="/almacenar-agua-emergencia.html">cuánta agua guardar</a> y <a href="/comida-emergencia.html">qué alimentos duran sin nevera</a>.</p></div></div>
@@ -704,6 +713,28 @@ function renderCalc(){
   renderCatalog();
   renderProgress();
 }
+// Use the calculator's state and event handlers in both views.
+const household = document.getElementById("household");
+household.innerHTML = "<h2>¿Cuántos sois?</h2>";
+document.querySelectorAll("#calculadora .field:nth-child(-n+2)").forEach(field => {
+  household.append(field.cloneNode(true));
+});
+const menuToggle = document.getElementById("menuToggle");
+menuToggle.hidden = false;
+function toggleMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+menuToggle.addEventListener("click", () => toggleMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", event => {
+  if (!menuToggle.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    toggleMenu(false);
+    menuToggle.focus();
+  }
+});
+
 document.querySelectorAll(".stepper").forEach(st => {
   const k = st.dataset.k, [lo, hi] = LIMITS[k], [minus, , plus] = st.children;
   const field = st.previousElementSibling.firstChild.textContent;
@@ -719,6 +750,18 @@ const pending = document.getElementById("pending");
 const hideOwned = document.getElementById("hideHave");
 const filters = [...document.querySelectorAll("[data-p]")];
 const printOrder = document.getElementById("print-order");
+const captions = {
+  agua:"Cuenta los litros que ya tienes en casa.",
+  comida:"Revisa la despensa antes de añadir productos.",
+  luz:"Compara las fuentes de luz y sus opciones de recarga.",
+  com:"Elige cómo recibir noticias y mantener el contacto.",
+  salud:"Revisa el botiquín y las fechas de caducidad.",
+  herr:"Empieza por las herramientas que ya sabes usar.",
+  hig:"Separa el material de limpieza de los alimentos.",
+  doc:"Prepara una funda para tus documentos.",
+  mochila:"Prueba la mochila con el peso que piensas llevar.",
+  fam:"Adapta la lista a las necesidades de tu familia."
+};
 const guides = {
   agua:["almacenar-agua-emergencia","Calcular la reserva"],
   comida:["comida-emergencia","Elegir alimentos"],
@@ -774,8 +817,37 @@ const keyOf = it => it.c + ":" + it.n;
 function renderChips(){
   const all = [{id:"all", em:"", name:"Todo"}, ...CATS];
   document.getElementById("chips").innerHTML = all.map(c =>
-    `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===activeCat}">${c.em ? c.em+" " : ""}${c.name}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderChips(); renderCatalog(); document.querySelector('.chip[aria-pressed="true"]').focus({preventScroll:true}); });
+    `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===activeCat}">${c.name}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderChips(); renderCatalog();
+    document.getElementById("catalog").getAnimations?.().forEach(a => a.cancel());
+    if (!reduceMotion.matches) document.getElementById("catalog").animate?.(
+      [{transform:"translateY(12px)",opacity:.4},{transform:"translateY(0)",opacity:1}], {duration:280,easing:"ease-out"}); document.querySelector('.chip[aria-pressed="true"]').focus({preventScroll:true}); });
+}
+
+// Use existing items and their affiliate links. Only compare visible alternatives.
+const alternatives = {
+  luz: [
+    ["Linterna frontal LED","Manos libres"],
+    ["Farolillo LED","Iluminar una habitación"],
+    ["Linterna de dinamo","Apoyo puntual"]
+  ],
+  com: [
+    ["Radio portátil FM","Recibir noticias"],
+    ["Silbato de emergencia","Señal acústica"],
+    ["Walkie-talkies PMR446","Hablar en grupo"]
+  ],
+  comida: [
+    ["Comida lista para consumir","Aprovechar la despensa"],
+    ["Barritas energéticas","Llevar un tentempié"],
+    ["Raciones de emergencia de larga duración","Almacenamiento prolongado"]
+  ]
+};
+function compareUses(id, items, open) {
+  const links = (alternatives[id] || []).flatMap(([name,use]) => {
+    const item = items.find(it => it.n === name);
+    return item ? [`<a href="#art-${ITEMS.indexOf(item)}">${use} · ${item.n} ↓</a>`] : [];
+  });
+  return links.length < 2 ? "" : `<details class="compare" ${open ? "open" : ""}><summary>Comparar por uso</summary>${links.join("")}</details>`;
 }
 
 function renderCatalog(){
@@ -786,15 +858,26 @@ function renderCatalog(){
   pending.textContent = essentialsOnly() ? "Volver a la lista completa" : "Ver básicos pendientes";
   printOrder.disabled = missing === 0;
   document.getElementById("count").textContent = visible.length + " en la lista · " + missing + " pendientes para imprimir";
+  const expanded = new Set([...document.querySelectorAll(".compare[open]")].map(el => el.closest(".cat").dataset.section));
   const html = CATS.map(c => {
     const items = visible.filter(it => it.c === c.id)
       .sort((a,b) => ["must","rec","extra"].indexOf(a.p) - ["must","rec","extra"].indexOf(b.p));
     if (!items.length) return "";
     const guide = guides[c.id];
     const help = guide ? `<a href="/${guide[0]}.html">${guide[1]} →</a>` : "";
-    return `<div class="cat"><div class="cat-head"><h3><span class="em">${c.em}</span>${c.name}</h3>${help}</div><div class="grid">${items.map(it => {
+    const group = ITEMS.filter(it => it.c === c.id && applies(it));
+    const owned = group.filter(it => have.has(keyOf(it))).length;
+    return `<section class="cat" data-section="${c.id}">
+      <div class="cat-head">
+        <div><h3>${c.name}</h3><p>${captions[c.id]}</p></div>
+        <span>${owned} de ${group.length}</span>
+      </div>
+      <img class="scene" src="/media/lista-${c.id}.webp" loading="lazy" decoding="async" alt="">
+      ${help}
+      ${compareUses(c.id,items,expanded.has(c.id))}
+      <div class="grid">${items.map(it => {
       const k = keyOf(it), h = have.has(k);
-      return `<article class="item${h ? " have" : ""}">
+      return `<article id="art-${ITEMS.indexOf(it)}" class="item${h ? " have" : ""}">
         <div class="row"><h4>${it.n}</h4><span class="tag ${it.p}">${PLABEL[it.p]}</span></div>
         <p>${it.d}</p>
         <div class="act">
@@ -802,15 +885,18 @@ function renderCatalog(){
           ${it.q ? `<a class="buy" aria-label="Buscar en Amazon: ${it.n}" href="${amz(it.q)}" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon</a>`
             : `<a href="/${it.guide}.html">${it.link}</a>`}
         </div></article>`;
-    }).join("")}</div></div>`;
+    }).join("")}</div></section>`;
   }).join("");
   document.getElementById("catalog").innerHTML = html || `<p class="empty">No hay artículos con estos filtros.</p>`;
   document.querySelectorAll("[data-key]").forEach((cb,index) => cb.onchange = () => {
     cb.checked ? have.add(cb.dataset.key) : have.delete(cb.dataset.key);
     store.set("kit72_have", [...have]);
+    const selected = cb.checked;
     renderCatalog(); renderProgress();
     const boxes = document.querySelectorAll("[data-key]");
-    (boxes[index] || boxes[boxes.length-1] || pending).focus({preventScroll:true});
+    const next = boxes[index] || boxes[boxes.length-1] || pending;
+    next.focus({preventScroll:true});
+    if (selected && next.dataset.key === cb.dataset.key) next.closest(".item").classList.add("confirmed");
   });
 }
 
@@ -838,15 +924,36 @@ function renderProgress(){
   const must = relevant.filter(i => i.p === "must");
   const mustHave = must.filter(i => have.has(keyOf(i))).length;
   const total = relevant.filter(i => have.has(keyOf(i))).length;
-  document.getElementById("barFill").style.width = (mustHave / must.length * 100) + "%";
+  const percent = Math.round(total / relevant.length * 100);
+  const marker = document.getElementById("percent");
+  const finished = total === relevant.length;
+  marker.textContent = percent + "% de la lista";
+  marker.closest(".progress").classList.toggle("complete",finished);
+  document.getElementById("barFill").style.width = percent + "%";
   document.getElementById("progressTxt").innerHTML =
-    `<b>${mustHave}/${must.length}</b> imprescindibles · ${total}/${relevant.length} en total`;
+    `<b>${mustHave}/${must.length}</b> imprescindibles · ${total}/${relevant.length} en total · ${finished ? "Lista completa" : mustHave === must.length ? "Imprescindibles completos" : "Imprescindibles pendientes: " + (must.length-mustHave)}`;
 }
 
 document.querySelectorAll("[data-p], #hideHave").forEach(x => x.onchange = renderCatalog);
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 renderCalc(); renderChips();
+const coverPhoto = document.querySelector(".photo img");
+let queued = false;
+function movePhoto(){
+  queued = false;
+  const offset = reduceMotion.matches ? 0 : Math.min(Math.max(0,scrollY)*.06,22);
+  coverPhoto.style.setProperty("--shift",offset+"px");
+}
+window.addEventListener("scroll", () => {
+  if (!queued && !reduceMotion.matches && scrollY < 1200) {
+    queued = true;
+    requestAnimationFrame(movePhoto);
+  }
+}, {passive:true});
+reduceMotion.addEventListener?.("change",movePhoto);
+
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "11d95762138f48e8833beed810ad38c4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
