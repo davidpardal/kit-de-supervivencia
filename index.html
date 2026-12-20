@@ -154,14 +154,15 @@ footer p{margin:6px 0;max-width:80ch}
 }
 </style>
 <script src="/consent.js" defer></script>
-<link rel="stylesheet" href="/portada.css">
+<link rel="stylesheet" href="/portada.css?v=hogar1">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio">Kit de <b>72h</b></a>
-    <nav aria-label="Principal">
+    <a class="logo" href="#inicio"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M2 28 17 4l15 24H2Z" fill="none" stroke="#ff832e" stroke-width="4" stroke-linejoin="round"/><path d="m12 28 7-11 7 11" fill="none" stroke="white" stroke-width="3"/><circle cx="31" cy="6" r="4" fill="#ff832e"/></svg>Kit de 72h</a>
+    <button id="menuToggle" aria-expanded="false" aria-controls="primary" hidden>Menú <svg width="19" height="14" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M0 2H19M0 8H19"/></svg></button>
+    <nav id="primary" aria-label="Principal">
       <a href="#calculadora">Calculadora</a>
       <a href="#lista">Lista de compra</a>
       <a href="#guias">Guías</a>
@@ -173,34 +174,34 @@ footer p{margin:6px 0;max-width:80ch}
 
 <main id="inicio">
   <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Guía para hogares en España</span>
-      <h1>Kit de emergencia de <span>72 horas</span></h1>
-      <p class="lead">Para dos personas, empieza con 18 litros de agua para beber y cocinar durante tres días. Ajusta las cantidades a tu casa y marca lo que ya tienes.</p>
+    <div class="intro">
+      <span class="eyebrow">Kit de emergencia para el hogar</span>
+      <h1>Prepara tu casa<br>para <em>72 horas</em></h1>
+      <p class="lead">Calcula tu reserva, marca lo que ya tienes y compra solo lo que te falta.</p>
+    </div>
+    <div class="photo">
+      <img src="/media/kit-emergencia-72h.webp" alt="Mochila, agua, radio portátil, linterna, botiquín y conservas" width="960" height="768" fetchpriority="high">
+    </div>
+    <div class="quick">
+      <div id="household"></div>
       <div class="actions">
-        <a class="cta" href="#calculadora">Calcular mi kit ↓</a>
-        <a class="cta cta-secondary" href="#lista">Ver la lista</a>
+        <a class="cta" href="#calculadora">Calcular mi kit <span aria-hidden="true">↓</span></a>
+        <a class="cta cta-secondary" href="#lista">Ver mi lista</a>
       </div>
     </div>
-    <img src="/media/kit-emergencia-72h.webp" alt="Mochila, agua, radio portátil, linterna, botiquín y conservas" width="960" height="768" fetchpriority="high">
   </div>
   <nav class="wrap paths" aria-label="Cómo preparar el kit">
-    <a href="/presupuesto-kit-72-horas.html"><small>Por piezas</small><strong>Repartir mi presupuesto</strong></a>
+    <a href="/presupuesto-kit-72-horas.html"><small>Por piezas</small><strong>Ajustar presupuesto</strong></a>
     <a href="/comparativa-kits-emergencia.html"><small>Kit ya preparado</small><strong>Comparar tres kits</strong></a>
     <a href="/mochila-72-horas.html"><small>Si toca salir</small><strong>Preparar la mochila</strong></a>
   </nav>
 
-  <aside class="wrap fridge">
-    <strong>Para la nevera</strong>
-    <a href="/checklist-emergencia-72-horas.html#ficha">Ficha de 72 horas en PDF · 1 página</a>
-    <a href="/planificador-familiar.html">Crear el plan familiar</a>
-  </aside>
   <section id="calculadora">
     <div class="wrap">
       <div class="sec-h">
         <div>
-          <h2>¿Cuánto necesita tu casa?</h2>
-          <p>Estimación para la reserva en casa. Para evacuar, prepara una mochila más ligera.</p>
+          <h2>Tu reserva en casa</h2>
+          <p>Ajusta los días, las mascotas y los móviles que quieras cargar. Para evacuar, prepara una mochila más ligera.</p>
         </div>
       </div>
       <noscript><p>Para ajustar las cantidades y guardar tu selección necesitas JavaScript. Puedes consultar la lista completa abajo o <a href="/checklist-emergencia-72-horas.html">imprimir la checklist</a>.</p><style>.calc .panel,.tools,.progress,.prio-filter,.have-toggle{display:none}</style></noscript>
@@ -525,6 +526,11 @@ footer p{margin:6px 0;max-width:80ch}
   </section>
 
   <!-- Guías -->
+  <aside class="wrap fridge">
+    <strong>Para la nevera</strong>
+    <a href="/checklist-emergencia-72-horas.html#ficha">Ficha de 72 horas en PDF · 1 página</a>
+    <a href="/planificador-familiar.html">Crear el plan familiar</a>
+  </aside>
   <section id="guias">
     <div class="wrap">
       <div class="sec-h"><div><h2>Guías</h2><p>Para empezar, consulta <a href="/almacenar-agua-emergencia.html">cuánta agua guardar</a> y <a href="/comida-emergencia.html">qué alimentos duran sin nevera</a>.</p></div></div>
@@ -704,6 +710,27 @@ function renderCalc(){
   renderCatalog();
   renderProgress();
 }
+// Use the calculator's state and event handlers in both views.
+const household = document.getElementById("household");
+document.querySelectorAll("#calculadora .field:nth-child(-n+2)").forEach(field => {
+  household.append(field.cloneNode(true));
+});
+const menuToggle = document.getElementById("menuToggle");
+menuToggle.hidden = false;
+function toggleMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+menuToggle.addEventListener("click", () => toggleMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", event => {
+  if (!menuToggle.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    toggleMenu(false);
+    menuToggle.focus();
+  }
+});
+
 document.querySelectorAll(".stepper").forEach(st => {
   const k = st.dataset.k, [lo, hi] = LIMITS[k], [minus, , plus] = st.children;
   const field = st.previousElementSibling.firstChild.textContent;
