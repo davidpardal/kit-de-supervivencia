@@ -68,7 +68,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <label>Cargas completas al día<input type="number" id="b-cargas" min="0.5" max="3" step="0.5" value="1"></label>
 </div>
 <div class="out">Necesitas unos <span id="b-res">40.000 mAh</span></div>
-<p class="note" id="b-txt">Por ejemplo, 2 baterías de 20.000 mAh. Cálculo con un 65 % de eficiencia real; redondeado a múltiplos de 5.000 mAh.</p>
+<p class="note" id="b-txt">Por ejemplo, 2 baterías de 20.000 mAh. Cálculo con un 65 % de eficiencia estimada; redondeado a múltiplos de 5.000 mAh.</p>
 </div>
 
 <div class="k72-tool" id="calculo" data-tool="bateria">
@@ -81,6 +81,12 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <output aria-live="polite" hidden></output>
 <a href="/presupuesto-kit-72-horas.html">Ajustar el gasto en iluminación y energía →</a>
 </div>
+<section id="coste" class="guide-block" hidden>
+<span class="guide-kicker">Comparador de compra</span><h2>¿Qué batería externa te sale más barata para 72 horas?</h2>
+<p>Calculamos cuántas unidades iguales necesitas para cubrir lo que falta según las dos cifras anteriores. Escribe el precio por unidad que hayas visto, con el envío prorrateado si corresponde. Deja en blanco lo que desconozcas.</p>
+<div class="guide-grid"><div class="guide-card"><label>10.000 mAh · €/unidad<input type="number" step="0.01" min="0.01" max="9999" inputmode="decimal" placeholder="Precio en euros" data-size="10000"></label><p></p></div><div class="guide-card"><label>20.000 mAh · €/unidad<input type="number" step="0.01" min="0.01" max="9999" inputmode="decimal" placeholder="Precio en euros" data-size="20000"></label><p></p></div><div class="guide-card"><label>30.000 mAh · €/unidad<input type="number" step="0.01" min="0.01" max="9999" inputmode="decimal" placeholder="Precio en euros" data-size="30000"></label><p></p></div></div>
+<output aria-live="polite"></output><p>Solo comparamos capacidad nominal a igual tensión y coste. Revisa también el peso, los puertos y la potencia de salida.</p>
+<a href="#modelos" data-analytics-event="battery_compare">Ver los tres modelos y sus fichas →</a></section>
 <h2>Qué mirar antes de comprar</h2>
 <div class="panel"><ul>
 <li><strong>Capacidad en mAh y en Wh.</strong> Mejor marcas que publiquen ambos datos.</li>
@@ -90,19 +96,19 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <li><strong>Si se puede cargar con placa solar</strong>, mejor, por si el corte se alarga.</li></ul></div>
 
 <section class="guide-block" id="modelos"><span class="guide-kicker">Comparativa · Tres modelos</span><h2>¿10.000, 20.000 o 30.000 mAh para un apagón?</h2>
-<p>Compara la capacidad anunciada con tu objetivo. Al probar un modelo se sustituye la capacidad disponible por la de una unidad. La cifra de salida a 5 V se muestra aparte porque la calculadora ya estima las pérdidas.</p><p><small>Comparativa de fichas del fabricante, sin prueba propia. Los enlaces de afiliado abren búsquedas en Amazon. Comprueba la versión y el precio antes de comprar.</small></p>
+<p>Compara la capacidad anunciada con tu objetivo. En cada modelo verás qué aporta una unidad adicional sin cambiar tu inventario. La cifra de salida a 5 V se muestra aparte porque la calculadora ya estima las pérdidas.</p><p><small>Comparativa de fichas del fabricante, sin prueba propia. Los enlaces de afiliado abren búsquedas en Amazon. Comprueba la versión y el precio antes de comprar.</small></p>
 <div class="guide-grid"><article class="guide-card"><h3>Xiaomi 10.000 mAh</h3><p>Cable integrado. Xiaomi declara 5.500 mAh a 5 V y 3 A. Si tu objetivo es de 10.000 mAh y el conector encaja, puedes cubrirlo con una sola unidad.</p>
 <a data-analytics-event="product_sheet_click" data-analytics-field="xiaomi-power-bank-10000mah-integrated-cable" href="https://www.mi.com/es/product/xiaomi-power-bank-10000mah-integrated-cable/">Ficha de Xiaomi · Xiaomi 10.000 mAh</a>
-<button type="button" value="10000" data-try="calculo">Probar esta capacidad</button>
+<p class="note" data-extra="10000"></p>
 <a class="shop-link" data-model="Xiaomi Power Bank 10000mAh Integrated Cable" href="https://www.amazon.es/s?k=Xiaomi%20Power%20Bank%2010000mAh%20Integrated%20Cable&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar Xiaomi 10.000 mAh en Amazon ↗</a></article><article class="guide-card"><h3>Xiaomi 20.000 mAh</h3><p>Modelo de 22,5 W. Xiaomi declara 12.000 mAh a 5 V y 3,6 A. Para un objetivo de 40.000 mAh, necesitarías dos unidades de esta capacidad.</p>
 <a data-analytics-event="product_sheet_click" data-analytics-field="xiaomi-power-bank-20000-22-5-w" href="https://www.mi.com/es/product/xiaomi-power-bank-20000-22-5-w/">Ficha de Xiaomi · Xiaomi 20.000 mAh</a>
-<button type="button" value="20000" data-try="calculo">Probar esta capacidad</button>
-<a class="shop-link" data-model="Xiaomi Power Bank 20000 22.5W" href="https://www.amazon.es/s?k=Xiaomi%20Power%20Bank%2020000%2022.5W&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar Xiaomi 20.000 mAh en Amazon ↗</a></article><article class="guide-card"><h3>Baseus Star-Lord 30.000 mAh</h3><p>Potencia máxima de 22,5 W. Si te faltan 25.000 mAh, una unidad cubre esa diferencia nominal. Con la Xiaomi de 20.000 aún faltarían 5.000 mAh.</p><a data-analytics-event="product_sheet_click" data-analytics-field="star-lord-power-bank-22-5w-30000mah" href="https://www.baseus.com/products/star-lord-power-bank-22-5w-30000mah">Ficha de Baseus Star-Lord</a><button type="button" value="30000" data-try="calculo">Probar esta capacidad</button><a class="shop-link" data-model="Baseus Star-Lord 30000 mAh 22.5W" href="https://www.amazon.es/s?k=Baseus%20Star-Lord%2030000%20mAh%2022.5W&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar Baseus Star-Lord 30000 mAh 22.5W en Amazon ↗</a></article></div><p>Si necesitas 40.000 mAh en total y partes de cero, dos unidades de 20.000 te permiten repartir la carga entre dos personas. Una sola de 30.000 se queda corta. Si necesitas enchufes, cambia de unidad y compara vatios hora.</p><p><a href="/estacion-energia-apagon.html">Calcular los Wh y comparar estaciones de energía</a></p><a href="/presupuesto-kit-72-horas.html#reparto">Ver cómo encaja en mi presupuesto</a></section>
+<p class="note" data-extra="20000"></p>
+<a class="shop-link" data-model="Xiaomi Power Bank 20000 22.5W" href="https://www.amazon.es/s?k=Xiaomi%20Power%20Bank%2020000%2022.5W&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar Xiaomi 20.000 mAh en Amazon ↗</a></article><article class="guide-card"><h3>Baseus Star-Lord 30.000 mAh</h3><p>Potencia máxima de 22,5 W. Si te faltan 25.000 mAh, una unidad cubre esa diferencia nominal. Con la Xiaomi de 20.000 aún faltarían 5.000 mAh.</p><a data-analytics-event="product_sheet_click" data-analytics-field="star-lord-power-bank-22-5w-30000mah" href="https://www.baseus.com/products/star-lord-power-bank-22-5w-30000mah">Ficha de Baseus Star-Lord</a><p class="note" data-extra="30000"></p><a class="shop-link" data-model="Baseus Star-Lord 30000 mAh 22.5W" href="https://www.amazon.es/s?k=Baseus%20Star-Lord%2030000%20mAh%2022.5W&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Buscar Baseus Star-Lord 30000 mAh 22.5W en Amazon ↗</a></article></div><p>Si necesitas 40.000 mAh en total y partes de cero, dos unidades de 20.000 te permiten repartir la carga entre dos personas. Una sola de 30.000 se queda corta. Si necesitas enchufes, cambia de unidad y compara vatios hora.</p><p><a href="/estacion-energia-apagon.html">Calcular los Wh y comparar estaciones de energía</a></p><a href="/presupuesto-kit-72-horas.html#reparto">Ver cómo encaja en mi presupuesto</a></section>
 <h2>Qué comprar</h2>
 <div class="picks">
 <div class="pick"><span class="for">Para la mochila</span><h3>Batería de 10.000 mAh</h3><p>Ligera y de bolsillo. Con un rendimiento del 65 %, equivale aproximadamente a 1,6 cargas de un móvil de 4.000 mAh a tensión similar.</p><a class="buy" href="https://www.amazon.es/s?k=bateria%20externa%2010000%20mah%20usb%20c&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
 <div class="pick"><span class="for">Para casa</span><h3>Batería de 20.000–30.000 mAh</h3><p>La opción equilibrada para una familia: varias cargas y dos o tres salidas.</p><a class="buy" href="https://www.amazon.es/s?k=bateria%20externa%2020000%20mah%20usb%20c&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
-<div class="pick"><span class="for">Si vas en serio</span><h3>Estación de energía portátil</h3><p>Batería grande con enchufes: router, lámpara, nevera pequeña o equipos médicos. Más cara y pesada.</p><a class="buy" href="https://www.amazon.es/s?k=estacion%20energia%20portatil&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
+<div class="pick"><span class="for">Si necesitas enchufes</span><h3>Estación de energía portátil</h3><p>Para un router o un portátil, calcula el consumo en Wh antes de elegir. <a href="/estacion-energia-apagon.html#casa" data-analytics-event="energy_open">Comparar 12, 24, 48 y 72 horas →</a></p><a class="buy" href="https://www.amazon.es/s?k=estacion%20energia%20portatil&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
 <div class="pick"><span class="for">Si se alarga</span><h3>Panel solar plegable USB</h3><p>Recarga baterías y móviles de día. Rinde mucho menos con nubes.</p><a class="buy" href="https://www.amazon.es/s?k=panel%20solar%20plegable%20usb&amp;tag=14140b-21" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon · enlace afiliado</a></div>
 </div>
 
@@ -121,15 +127,44 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <section class="related" aria-labelledby="sigue-leyendo"><h2 id="sigue-leyendo">Sigue leyendo</h2><ul><li><a href="/ciberataques-bancos-empresas.html">Qué hacer si tu banco o una empresa sufre un ciberataque</a></li><li><a href="/">Calculadora y lista del kit</a>: Cuánta agua, comida y batería necesita tu casa, y la lista completa por prioridad.</li><li><a href="/almacenar-agua-emergencia.html">Cómo almacenar agua en casa</a>: Cuánta guardar, en qué envases y cada cuánto renovarla.</li><li><a href="/comida-emergencia.html">Comida de emergencia</a>: Qué alimentos aguantan sin nevera ni cocina, y cuántos hacen falta.</li><li><a href="/radio-emergencia.html">Radio de emergencia</a>: Qué radio comprar para informarte sin luz ni internet.</li><li><a href="/mochila-72-horas.html">Mochila de 72 horas</a>: Qué llevar si tienes que salir de casa, con peso y coste orientativos.</li><li><a href="/comparativa-kits-emergencia.html">Comparativa de kits preparados</a>: Qué incluyen de verdad los kits de 72 horas y qué hay que añadirles.</li><li><a href="/plan-familiar-emergencia.html">Plan familiar de emergencia</a>: Contactos, puntos de encuentro y reparto de tareas en casa.</li><li><a href="/que-hacer-ante-un-apagon.html">Qué hacer ante un apagón</a>: Antes, durante y después de un corte de luz.</li></ul></section>
 </main>
 <footer><div class="wrap"><nav class="foot-guides" aria-label="Guías" style="display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:14px;font-weight:600"><a href="/">Calculadora y lista del kit</a><a href="/almacenar-agua-emergencia.html">Cómo almacenar agua en casa</a><a href="/comida-emergencia.html">Comida de emergencia</a><a href="/radio-emergencia.html">Radio de emergencia</a><a href="/mochila-72-horas.html">Mochila de 72 horas</a><a href="/comparativa-kits-emergencia.html">Comparativa de kits preparados</a><a href="/plan-familiar-emergencia.html">Plan familiar de emergencia</a><a href="/que-hacer-ante-un-apagon.html">Qué hacer ante un apagón</a><a href="/disco-duro-supervivencia.html">Disco duro de supervivencia</a></nav><p><strong>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</strong> Los botones «Ver en Amazon» llevan a búsquedas con enlace de afiliado; comprar a través de ellos no te cuesta más.</p><p>© <span id="yr"></span> Kit de 72h · kitde72h.eu</p><p style="margin-top:10px"><a href="/politica-cookies.html">Política de cookies</a> · <a href="#" onclick="k72OpenCookies();return false">Cambiar preferencias de cookies</a></p></div></footer>
+<script>
+(()=>{
+ const box=document.querySelector('#coste'), prices=[...box.querySelectorAll('input')],summary=box.querySelector('output');
+ const [goal,stock]=document.querySelectorAll('#calculo input');
+ const money=c=>(c/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+ function compare(){
+  const valid=goal.validity.valid&&stock.validity.valid;
+  const gap=valid?Math.max(0,goal.valueAsNumber-stock.valueAsNumber):0;
+  const totals=[];
+  for(const p of prices){
+   const n=Math.ceil(gap/Number(p.dataset.size));
+   const cost=n*Math.round(p.valueAsNumber*100);
+   const entered=p.value!==''&&p.validity.valid;
+   if(entered)totals.push([cost,p.dataset.size]);
+   p.closest('div').querySelector('p').textContent=!gap?'':!p.validity.valid?'Revisa el importe.':n+(n===1?' unidad':' unidades')+(entered?' · '+money(cost):'');
+  }
+  totals.sort((a,b)=>a[0]-b[0]);
+  summary.textContent=!valid?'Revisa las capacidades anteriores.':!gap?'Ya cubres el objetivo estimado. No necesitas otra batería por capacidad.':totals.length<2?'Introduce al menos dos precios para comparar.':'Menor coste entre los importes anotados · '+money(totals[0][0])+' con '+totals.filter(v=>v[0]===totals[0][0]).map(v=>Number(v[1]).toLocaleString('es-ES')+' mAh').join(' o ')+'.';
+  document.querySelectorAll('[data-extra]').forEach(b=>b.textContent=!valid?'':!gap?'Ya tienes suficiente capacidad nominal.':gap<=+b.dataset.extra?'Una unidad más cubre la diferencia.':'Con una más faltarían '+(gap-b.dataset.extra).toLocaleString('es-ES')+' mAh.');
+ }
+ for(const p of [...prices,goal,stock])p.addEventListener('input',compare);
+ box.hidden=false;compare();
+})();
+</script>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();
 const $=id=>document.getElementById(id);
-function calcB(){const m=+$("b-mov").value||1,d=+$("b-dias").value||1,c=+$("b-mah").value||4000,k=+$("b-cargas").value||1;
+function calcB(){
+if(["b-mov","b-dias","b-mah","b-cargas"].some(id=>!$(id).value||!$(id).validity.valid)){
+ $("b-res").textContent="—";$("b-txt").textContent="Revisa los cuatro campos para calcular la capacidad.";
+ const g=document.querySelector("#calculo input");g.value="";g.dispatchEvent(new Event("input",{bubbles:true}));return;
+}
+const m=+$("b-mov").value||1,d=+$("b-dias").value||1,c=+$("b-mah").value||4000,k=+$("b-cargas").value||1;
 const need=Math.max(5000,Math.ceil(m*d*k*c/0.65/5000)*5000);
 const target=document.querySelector(".k72-fields input"); if(target){target.value=need;target.dispatchEvent(new Event("input",{bubbles:true}));}
 $("b-res").textContent=need.toLocaleString("es-ES")+" mAh";
 
 const n20=Math.ceil(need/20000);
-$("b-txt").textContent=(need<=20000?"Una batería de "+need.toLocaleString("es-ES")+" mAh":"Por ejemplo, "+n20+" baterías de 20.000 mAh")+". Cálculo con un 65 % de eficiencia real; redondeado a múltiplos de 5.000 mAh.";}
+$("b-txt").textContent=(need<=20000?"Una batería de "+need.toLocaleString("es-ES")+" mAh":"Por ejemplo, "+n20+" baterías de 20.000 mAh")+". Cálculo con un 65 % de eficiencia estimada; redondeado a múltiplos de 5.000 mAh.";}
 ["b-mov","b-dias","b-mah","b-cargas"].forEach(i=>$(i).addEventListener("input",calcB));calcB();</script>
 </body>
 </html>
