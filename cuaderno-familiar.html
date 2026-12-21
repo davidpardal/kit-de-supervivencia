@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaderno familiar de emergencias para imprimir | Kit de 72h</title><link rel="canonical" href="https://kitde72h.eu/cuaderno-familiar.html"><meta name="description" content="Inventario de reservas, calendario de revisión y tareas para preparar tu casa. Crea una copia en papel o en PDF."><meta property="og:title" content="Cuaderno familiar de emergencias para imprimir"><meta property="og:url" content="https://kitde72h.eu/cuaderno-familiar.html"><meta property="og:description" content="Inventario de reservas, calendario de revisión y tareas para preparar tu casa. Crea una copia en papel o en PDF."><meta property="og:image" content="https://kitde72h.eu/media/reserva-72h.webp">
+<link rel="stylesheet" href="/biblioteca.css"><script defer src="/consent.js"></script>
+<style>
+main a{text-decoration:underline;text-underline-offset:3px}main label{color:#234237;font:600 15px system-ui;letter-spacing:0;text-transform:none}
+.choice{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.choice a,.action{display:inline-block;background:#09251a;border-radius:8px;padding:12px 15px;color:white;text-decoration:none;font-weight:600;font-size:15px}
+.choice a:hover,.choice a[aria-current]{background:#a03908}.panel{background:#ebe9de;padding:22px;border-radius:14px;margin:22px 0}
+.part{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #c9cabc}
+.part h3{margin:0 0 6px;font-size:19px}.part p,.part a{font-size:15px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;display:inline;margin-right:8px;accent-color:#184730}input[type=number]{width:100%;max-width:180px;font-size:16px}.part a{display:block;margin:10px 0;color:#873809;font-weight:600}.part:has(:checked) h3{text-decoration:line-through}
+output{display:block;font-weight:650;margin-top:12px}main section{scroll-margin-top:12px}details{margin:16px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:670px){.part{grid-template-columns:1fr 1fr;gap:8px}.part>div:first-child{grid-column:span 2}.panel{padding:16px}}
+@media print{header,footer,.choice,.part a,button,.action,details,.notice,#k72-cookies,.noprint{display:none!important}.part{break-inside:avoid;padding:7px 0}.panel,.intro{padding:5px;margin:0}h1,h2{font-size:23px}}
+</style></head><body><header><div><a class="logo" href="/"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M2 28 17 4l15 24H2Z" fill="none" stroke="#ff832e" stroke-width="4" stroke-linejoin="round"/><path d="m12 28 7-11 7 11" fill="none" stroke="white" stroke-width="3"/><circle cx="31" cy="6" r="4" fill="#ff832e"/></svg>Kit de 72h</a><nav aria-label="Principal"><a href="/">Inicio</a><a href="/#calculadora">Mi kit</a><a href="/guias.html">Guías</a><a href="/comparativas.html">Comparativas</a><a href="/libros.html">Libros</a><a href="/planificador-familiar.html">Plan familiar</a></nav></div></header><main><style>
+#book h1{font-size:clamp(34px,6vw,58px)}#book h2{font-size:30px}
+#book .entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 0;border-bottom:1px solid #ccc}
+#book input{min-width:0;width:100%;margin:4px 0;font-size:16px}
+#book .entry strong{grid-column:1/-1}
+@media(max-width:640px){#book .entry{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:13mm}body{background:white}main{width:100%}#book h1{font-size:24pt}#book h2{font-size:16pt}#book .entry{grid-template-columns:repeat(3,1fr);break-inside:avoid}#book input{height:32px;font-size:11pt;padding:2px;border:none;border-bottom:1px solid #888}#book label{font-size:10pt}#book p{font-size:11pt}}
+</style>
+<div id="book"><small>Kit de 72h · Muestra gratuita</small><h1>Cuaderno familiar de emergencias</h1>
+<p class="noprint">Rellena la hoja o imprímela en blanco. Los campos se pierden al recargar. No escribas datos sensibles. Puedes guardar un PDF desde el menú de impresión.</p>
+<h2>Inventario y revisiones</h2>
+<p>Comprueba las existencias, apunta qué falta y fija la próxima revisión según las caducidades o el mantenimiento del equipo.</p>
+<div id="records"></div>
+<h2>Próximo ensayo familiar</h2>
+<div class="entry"><label>Fecha<input type="date"></label><label>Qué probaremos<input maxlength="24"></label><label>Quién lo coordina<input maxlength="20"></label></div>
+<p class="noprint"><a href="/planificador-familiar.html">Completar el plan familiar</a> · <a href="/checklist-emergencia-72-horas.html">Ver lista de emergencia</a></p></div>
+<button type="button" class="action" onclick="window.print()" data-analytics-event="notebook_print">Imprimir o guardar PDF</button>
+<section class="panel noprint"><small>Propuesta en estudio</small><h2>¿Te interesaría una versión completa por 9,90 €?</h2><p>Incluiría fichas para niños y mascotas, un calendario anual y un inventario editable. Aún no está a la venta. No hay pago, reserva ni registro. Si aceptaste la analítica, mediremos tu elección sin enviar los campos del cuaderno.</p>
+<div id="vote"><button type="button" data-analytics-event="premium_interest">Me interesaría por 9,90 €</button> <button type="button" data-analytics-event="premium_free">Prefiero la versión gratuita</button></div><p role="status" id="thanks"></p></section>
+<script>
+for(const name of ['Agua','Alimentos','Linternas y pilas','Radio y baterías','Botiquín','Documentos y copias']){
+ const row=document.createElement('div');row.className='entry';
+ row.innerHTML='<strong>'+name+'</strong><label>Disponible<input maxlength="23" aria-label="'+name+' disponible"></label><label>Por completar<input maxlength="23" aria-label="'+name+' por completar"></label><label>Revisar el<input type="date" aria-label="Revisar '+name+'"></label>';
+ document.getElementById('records').append(row)
+}
+document.getElementById('vote').onclick=e=>{
+ if(!e.target.matches('button'))return;
+ e.currentTarget.hidden=true;
+ document.getElementById('thanks').textContent='Gracias. La muestra sigue disponible gratis.';
+};
+</script>
+</main>
+<footer><a href="/guias.html">Guías</a><a href="/comparativas.html">Comparativas</a><a href="/#lista">Mi lista completa</a><a href="/politica-cookies.html">Cookies</a><button type="button" onclick="k72OpenCookies()">Preferencias de cookies</button></footer></body></html>
