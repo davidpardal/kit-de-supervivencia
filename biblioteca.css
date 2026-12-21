@@ -39,3 +39,4 @@ footer{padding:25px 0 60px;margin-top:45px;border-top:2px solid}
 @media(prefers-reduced-motion:no-preference){.card img{transition:transform .22s}.card:hover img{transform:translateY(-4px)}}
 select{display:none}
 @media(max-width:760px){[role=group]{display:none}select{display:block;width:100%;margin-top:10px;padding:10px;border:1px solid #b5bdb4;border-radius:6px;color:#09251a;background:#fff;font:inherit}}
+@media(max-width:760px){header nav a:first-child{display:none}header nav{gap:9px 13px}}
