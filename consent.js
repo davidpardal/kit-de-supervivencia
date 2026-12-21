@@ -30,7 +30,14 @@
     var placement = a.dataset.model ? "model_comparison" : a.closest("#shortlist") ? "shortlist" :
       a.closest("#catalog") ? "catalog" : a.closest("table") ? "table" :
       a.closest(".pick") ? "guide_pick" : "guide";
+    var area = location.pathname === "/libros.html" ? "libros" :
+      location.pathname === "/kits-recomendados.html" ? "kits" :
+      /^\/(estacion-energia|bateria-externa)-apagon/.test(location.pathname) ? "energia" :
+      a.dataset.model ? "comparativas" : "equipo";
     gtag("event", "amazon_click", {
+      affiliate_area: area,
+      link_type: a.pathname.indexOf("/dp/") === 0 ? "product" : "search",
+      kit_profile: a.closest("[data-profile]")?.dataset.profile || "none",
       link_placement: placement,
       link_url: a.href,
       item_name: (product || (label ? label.textContent : a.textContent)).trim().slice(0, 100),
