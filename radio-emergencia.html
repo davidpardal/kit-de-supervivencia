@@ -45,6 +45,19 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <link rel="stylesheet" href="/herramientas.css">
 <script src="/herramientas.js" defer></script>
 <style>.pick [data-radio]{background:#09251a;color:#fff;border:0;border-radius:6px;padding:12px;cursor:pointer;font:inherit;margin:10px 0}.pick a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/interiores.css">
+<style>
+.kchoice{margin:22px 0;padding:clamp(16px,3vw,26px);border:1px solid #bdcfc4;border-radius:14px;background:#f3f7f2;color:#123629;text-align:left;scroll-margin-top:100px}
+.kchoice h2,.kchoice p,.kchoice label{color:#123629;margin:0 0 12px;line-height:1.45}
+.kchoice h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.03em}
+.kchoice .krow{display:flex;flex-wrap:wrap;gap:12px}
+.kchoice .krow>*{flex:1 1 155px;min-width:0}
+.kchoice a,.kchoice output{display:block;background:#123629;color:white!important;border-radius:8px;padding:13px;font-size:16px;line-height:1.5;text-decoration:none}
+.kchoice a:hover{text-decoration:underline}
+.kchoice a small{display:block;color:#dbeddc;font-size:14px}
+.kchoice input{display:block;width:100%;min-height:44px;background:white;color:#123629;border:1px solid #718a7a;border-radius:6px;padding:9px;box-sizing:border-box;font:inherit;font-size:16px}
+.kchoice :focus-visible{outline:3px solid #c45117;outline-offset:3px}
+.kchoice .kmodel{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #bdcfc4;font-size:16px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M2 28 17 4l15 24H2Z" fill="none" stroke="#ff832e" stroke-width="4" stroke-linejoin="round"/><path d="m12 28 7-11 7 11" fill="none" stroke="white" stroke-width="3"/><circle cx="31" cy="6" r="4" fill="#ff832e"/></svg>Kit de 72h</a><nav aria-label="Principal"><a href="/">Inicio</a><a href="/#calculadora">Mi kit</a><a href="/guias.html">Guías</a><a href="/comparativas.html">Comparativas</a><a href="/libros.html">Libros</a><a href="/planificador-familiar.html">Plan familiar</a><a href="https://www.instagram.com/kitde72h.eu/" rel="me noopener" target="_blank">Instagram</a></nav></div></header>
@@ -85,7 +98,12 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <li>Desconfía de quien promete «cargar el móvil» solo con la manivela: sirve para emergencias de minutos, no para cargas completas.</li></ul></div>
 
 <h2 id="modelos">Tres radios de emergencia a pilas</h2>
-<p>Si quieres llevarla en el bolsillo, la ICF-P26 necesita una pila menos. Para casa, la ICF-506 tiene un altavoz de mayor diámetro. Las tres reciben AM y FM.</p>
+<p>Para el bolsillo, tanto la ICF-P26 como la ICF-P27 usan dos pilas AA. Para casa, la ICF-506 tiene un altavoz mayor y usa tres. Las tres reciben AM y FM.</p>
+<section class="kchoice" id="pilas-tres" hidden>
+<h2>¿Cuántas pilas AA llevar para tres días?</h2>
+<label>Horas de escucha al día <input type="number" min="1" max="24" required step="1" value="12"></label>
+<p>Estimación con altavoz en FM. El total incluye las pilas instaladas. Los repuestos suponen que empiezas con un juego nuevo.</p>
+<div aria-live="polite"></div></section>
 <p>Datos de las fichas de Sony, sin prueba propia. La autonomía con altavoz es orientativa. Los enlaces de afiliado buscan el modelo en Amazon.es y pueden mostrar otras referencias. Comprueba el modelo y el precio antes de comprar.</p>
 <div class="picks">
   <article class="pick"><h3>Sony ICF-P26</h3><p>2 pilas AA · Altavoz de 57 mm · Unas 100 horas en FM con altavoz.</p>
@@ -136,5 +154,24 @@ document.querySelectorAll("[data-radio]").forEach(button => {
 <footer><div class="wrap"><nav class="foot-guides" aria-label="Guías" style="display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:14px;font-weight:600"><a href="/">Calculadora y lista del kit</a><a href="/almacenar-agua-emergencia.html">Cómo almacenar agua en casa</a><a href="/comida-emergencia.html">Comida de emergencia</a><a href="/bateria-externa-apagon.html">Batería externa para un apagón</a><a href="/mochila-72-horas.html">Mochila de 72 horas</a><a href="/comparativa-kits-emergencia.html">Comparativa de kits preparados</a><a href="/plan-familiar-emergencia.html">Plan familiar de emergencia</a><a href="/que-hacer-ante-un-apagon.html">Qué hacer ante un apagón</a><a href="/disco-duro-supervivencia.html">Disco duro de supervivencia</a></nav><p><strong>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</strong> Los botones «Ver en Amazon» llevan a búsquedas con enlace de afiliado; comprar a través de ellos no te cuesta más.</p><p>© <span id="yr"></span> Kit de 72h · kitde72h.eu</p><p style="margin-top:10px">Síguenos en <a href="https://www.instagram.com/kitde72h.eu/" rel="me noopener" target="_blank">Instagram @kitde72h.eu</a>: un reel diario con consejos de preparación para 72 horas.</p>
   <p style="margin-top:10px"><a href="/politica-cookies.html">Política de cookies</a> · <a href="#" onclick="k72OpenCookies();return false">Cambiar preferencias de cookies</a></p></div></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
-</body>
+<script>
+(()=>{
+ const box=document.querySelector('#pilas-tres'), hours=box.querySelector('input'), list=box.querySelector('div');
+ const models=[...document.querySelectorAll('button[data-radio]')];
+ if(!models.length)return;
+ function render(){
+   if(!hours.validity.valid){list.textContent='Introduce un número entero de 1 a 24.';return;}
+   list.replaceChildren(...models.map(button=>{
+     const [cells,life]=button.dataset.radio.split(',').map(Number);
+     const total=cells*Math.ceil(hours.valueAsNumber*3/life);
+     const row=document.createElement('div'), label=document.createElement('strong');
+     row.className='kmodel';
+     label.textContent=button.closest('article').querySelector('h3').textContent;
+     row.append(label,total+' AA en total · '+(total-cells)+' de repuesto');
+     return row;
+   }));
+ }
+ hours.addEventListener('input',render);render();box.hidden=false;
+})();
+</script></body>
 </html>
