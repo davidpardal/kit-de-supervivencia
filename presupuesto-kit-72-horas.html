@@ -10,6 +10,43 @@
 <script src="/herramientas.js" defer></script>
 <link rel="stylesheet" href="/interiores.css">
 <script defer src="/interiores.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cuánto gastar en un kit de 72 horas | Calculadora",
+      "description": "Elige 50, 100 o 200 € u otro importe para tu kit de 72 horas. Desmarca lo que ya tienes y reparte el presupuesto entre las categorías pendientes.",
+      "inLanguage": "es-ES",
+      "mainEntityOfPage": "https://kitde72h.eu/presupuesto-kit-72-horas.html",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@type": "Organization",
+        "name": "Kit de 72h",
+        "url": "https://kitde72h.eu/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://kitde72h.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cuánto gastar en un kit de 72 horas | Calculadora",
+          "item": "https://kitde72h.eu/presupuesto-kit-72-horas.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head><body><header><a class="logo" href="/"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M2 28 17 4l15 24H2Z" fill="none" stroke="#ff832e" stroke-width="4" stroke-linejoin="round"/><path d="m12 28 7-11 7 11" fill="none" stroke="white" stroke-width="3"/><circle cx="31" cy="6" r="4" fill="#ff832e"/></svg>Kit de 72h</a><a href="https://www.instagram.com/kitde72h.eu/" rel="me noopener" target="_blank">Instagram</a></header><main><h1>Calculadora de presupuesto para un kit de 72 horas</h1>
 <p class="k72-jump"><a href="#calculo">¿Cuánto te queda para completar el kit?&nbsp;↓</a></p><p>Empieza por revisar lo que ya tienes. Esta herramienta reparte un presupuesto orientativo entre categorías pendientes; no calcula precios reales ni garantiza suministros suficientes.</p><section id="reparto"><h2>¿Qué puedes cubrir con 50, 100 o 200 €?</h2>
 <p>Elige un límite o escribe el tuyo. Desmarca las categorías que ya tienes cubiertas para repartir el dinero entre las demás.</p>
@@ -39,7 +76,7 @@
 </ol>
 <p>Si estás pensando en comprar una mochila preparada, <a href="/comparativa-kits-emergencia.html#cobertura">calcula qué le falta</a> y suma esos artículos al coste final.</p>
 </section>
-<section><h2>Antes de comprar</h2><p><a href="/kits-recomendados.html">Comparar seis kits por piezas y descontar lo que ya tienes</a></p><p>Comprueba las cantidades necesarias con la <a href="/#calculadora">calculadora del hogar</a> y la <a href="/checklist-emergencia-72-horas.html">checklist gratuita</a>. Prioriza agua potable, alimentos adecuados y medicación habitual. Si el dinero no alcanza, no reduzcas las necesidades esenciales para ajustarlas al reparto.</p><p>En una emergencia sigue las indicaciones oficiales de Protección Civil.</p><small>Las guías enlazadas pueden contener enlaces de afiliación de Amazon.</small></section></main><footer><a href="/politica-cookies.html">Política de cookies</a> · <button type="button" onclick="k72OpenCookies()">Preferencias de cookies</button><a href="https://www.instagram.com/kitde72h.eu/" rel="me noopener" target="_blank">Instagram @kitde72h.eu</a></footer><script>
+<section><h2>Antes de comprar</h2><p><a href="/kits-recomendados.html">Comparar seis kits por piezas y descontar lo que ya tienes</a></p><p>Comprueba las cantidades necesarias con la <a href="/#calculadora">calculadora del hogar</a> y la <a href="/checklist-emergencia-72-horas.html">checklist gratuita</a>. Prioriza agua potable, alimentos adecuados y medicación habitual. Si el dinero no alcanza, no reduzcas las necesidades esenciales para ajustarlas al reparto.</p><p>En una emergencia sigue las indicaciones oficiales de Protección Civil.</p><small>Las guías enlazadas pueden contener enlaces de afiliación de Amazon.</small></section></main><footer><a href="/politica-cookies.html">Política de cookies</a> · <a href="/politica-privacidad.html">Política de privacidad</a> · <button type="button" onclick="k72OpenCookies()">Preferencias de cookies</button><a href="https://www.instagram.com/kitde72h.eu/" rel="me noopener" target="_blank">Instagram @kitde72h.eu</a></footer><script>
 const categories={agua:{name:"Agua y alimentación",weight:40,links:[["Agua","/almacenar-agua-emergencia.html"],["Alimentos","/comida-emergencia.html"]]},energia:{name:"Iluminación y energía",weight:25,links:[["Linternas","/linterna-apagon.html"],["Baterías externas","/bateria-externa-apagon.html"]]},radio:{name:"Radio y comunicación",weight:15,links:[["Radios","/radio-emergencia.html"]]},higiene:{name:"Higiene y primeros auxilios",weight:20,links:[["Lista completa","/#lista"]]}};
 function calculate(){const input=document.getElementById("budget"),out=document.getElementById("result");out.replaceChildren();if(!input.checkValidity()||input.value===""){out.textContent="Introduce un presupuesto válido.";return;}const selected=[...document.querySelectorAll("fieldset input:checked")].map(x=>categories[x.value]);if(!selected.length){out.textContent="No hay categorías pendientes seleccionadas.";return;}const cents=Math.round(Number(input.value)*100),total=selected.reduce((a,x)=>a+x.weight,0);let remaining=cents;const list=document.createElement("ul");selected.forEach((x,i)=>{const amount=i===selected.length-1?remaining:Math.floor(cents*x.weight/total);remaining-=amount;const li=document.createElement("li");li.textContent=x.name+": "+(amount/100).toLocaleString("es-ES",{style:"currency",currency:"EUR"})+" · ";x.links.forEach(([name,url],j)=>{if(j)li.append(" / ");const a=document.createElement("a");a.href=url;a.textContent=name;a.dataset.analyticsEvent="budget_guide_click";li.append(a);});list.append(li);});out.append(list);}
 document.querySelector("fieldset").addEventListener("change",calculate);
